@@ -1,5 +1,5 @@
 # OmniCrop Project
-2026 - 
+Started in 2026
 
 # 📅 Project Planning
 
