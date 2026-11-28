@@ -1,5 +1,5 @@
 # OmniCrop Project
-
+2026 - 
 # 📅 Planung
 
 | Datum | Zhenwei | Mohammed | Status / Notizen |
