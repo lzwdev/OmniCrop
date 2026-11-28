@@ -1,19 +1,27 @@
 # OmniCrop Project
 2026 - 
-# 📅 Planung
 
-| Datum | Zhenwei | Mohammed | Status / Notizen |
+# 📅 Project Planning
+
+| Date | Zhenwei | Mohammed | Status / Notes |
 |---|---|---|---|
-| **29.11.2026** | – | **Bestellliste** | 1. Advent |
-| **05.12.2026** | **Stativ mitbringen** | **Gewächs-Aufbau (geführt)** | 2. Advent |
-| **12.12.2026** | **Widerstandsanalyse**<br>**Programmierungs-Anfang** | **Aufbau fertig** | 3. Advent |
-| **19.12.2026** | – | **Bericht (Analyse des …)** | 4. Advent |
-| **24.12.2026 – 07.01.2027** | – | – | 🎄 **Weihnachtsferien** |
-| **09.01.2027** | **Bericht** | **Vortrag** | Vorbereitung |
-| **16.01.2027** | **Video**<br>**Präsentation**<br>**Quiz** | **Vortrag** | Vorbereitung |
-| **23.01.2027** | **Vorbereitung** | **Vorbereitung (Beispiel Präsentation)** | |
-| **06.02.2027** | – | **Generalprobe** | |
-| **13.02.2027 – 20.02.2027** | – | **Wettbewerb** | 🏆 |
-| **24.02.2027** | – | **Fulda Kongress – Vorbereitung** | |
-| **06.03.2027** | – | **Fulda Kongress – Vorbereitung** | |
-| **12.03.2027** | – | **Kongress Fulda – Web Automation** | 🚀 |
+| **Nov 29, 2026** | – | **Order List** | 1st Advent |
+| **Dec 5, 2026** | **Bring Tripod** | **Plant Setup (guided)** | 2nd Advent |
+| **Dec 12, 2026** | **Resistance Analysis**<br>**Start Programming** | **Setup Completed** | 3rd Advent |
+| **Dec 19, 2026** | – | **Report (Analysis of …)** | 4th Advent |
+| **Dec 24, 2026 – Jan 7, 2027** | – | – | 🎄 **Christmas Holidays** |
+| **Jan 9, 2027** | **Report** | **Presentation** | Preparation |
+| **Jan 16, 2027** | **Video**<br>**Presentation**<br>**Quiz** | **Presentation** | Preparation |
+| **Jan 23, 2027** | **Preparation** | **Preparation (Presentation Example)** | |
+| **Feb 6, 2027** | – | **Dress Rehearsal** | |
+| **Feb 13 – Feb 20, 2027** | – | **Competition** | 🏆 |
+| **Feb 24, 2027** | – | **Fulda Congress – Preparation** | |
+| **Mar 6, 2027** | – | **Fulda Congress – Preparation** | |
+| **Mar 12, 2027** | – | **Fulda Congress – Web Automation** | 🚀 |
+
+## 👥 Task Distribution
+
+| Person | Main Tasks |
+|---|---|
+| **Zhenwei** | Resistance analysis, programming, tripod, report, video, presentation, quiz |
+| **Mohammed** | Plant setup, completing the setup, presentation, dress rehearsal, competition, Fulda Congress |
