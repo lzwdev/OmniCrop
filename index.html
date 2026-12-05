@@ -1,1 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <meta name="description" content="OmniCrop – ein Smart-Farming-Projekt: Gewächshaus, Arduino, Planung und Projektfahrplan.">
+  <title>OmniCrop — Smart Farming</title>
+  <style>
+    :root{--bg:#f4f6ef;--surface:#fff;--ink:#17251e;--muted:#66736a;--green:#286346;--lime:#c8ed76;--line:#e4e9df;--dark:#10251d;--shadow:0 18px 50px #18332612;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#10251dee;color:#fff;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--dark);font-size:20px}.navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;color:#e5eee7;font-size:14px}.navlinks a:hover{color:var(--lime)}.nav-cta{padding:9px 14px;border:1px solid #ffffff40;border-radius:999px}.hero{background:radial-gradient(ellipse at 82% 20%,#3a765455,transparent 36%),linear-gradient(125deg,#10251d,#173c2b 68%,#24563c);color:white;overflow:hidden}.hero-inner{min-height:570px;padding:82px 0 74px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff30;background:#ffffff0d;color:#dcf4c2;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.pulse{width:8px;height:8px;border-radius:50%;background:#c8ed76;box-shadow:0 0 0 5px #c8ed7620}.hero h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-.075em;margin:24px 0 22px;max-width:680px}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{max-width:600px;color:#d0dfd4;font-size:18px;margin:0 0 28px}.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:12px 17px;border-radius:13px;font-weight:750;border:1px solid transparent;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--lime);color:#15281d}.btn-ghost{border-color:#ffffff45;color:#fff}.hero-art{position:relative;min-height:335px;display:grid;place-items:center}.orbit{position:absolute;width:310px;height:310px;border:1px solid #c8ed7640;border-radius:50%;box-shadow:0 0 0 35px #c8ed7608,0 0 0 70px #c8ed7605}.glasshouse{position:relative;width:min(100%,390px);height:260px;filter:drop-shadow(0 25px 35px #0005)}.house-roof{position:absolute;top:18px;left:8%;width:84%;height:100px;border:5px solid #d6efc8;border-bottom:0;transform:perspective(220px) rotateX(38deg);border-radius:8px 8px 0 0;background:#98d99322}.house-body{position:absolute;top:87px;left:8%;width:84%;height:155px;border:5px solid #d6efc8;border-top:0;background:linear-gradient(90deg,#86d18826 0 32%,#d6efc821 32% 34%,#86d18826 34% 66%,#d6efc821 66% 68%,#86d18826 68%);border-radius:0 0 5px 5px}.house-base{position:absolute;bottom:14px;left:2%;width:96%;height:12px;border-radius:50%;background:#c8ed76}.plant{position:absolute;bottom:24px;width:42px;height:89px;border-bottom:5px solid #c8ed76;left:48%}.plant:before,.plant:after{content:"";position:absolute;width:34px;height:19px;border-radius:100% 0 100% 0;background:#8fd66c;transform:rotate(-25deg);left:-24px;top:39px}.plant:after{left:10px;top:20px;transform:scaleX(-1) rotate(-25deg)}.plant i{position:absolute;width:5px;height:68px;background:#a5dc75;left:15px;bottom:0}.sun{position:absolute;right:4%;top:5%;font-size:48px;filter:drop-shadow(0 0 18px #f4d36a88)}.floating-tag{position:absolute;z-index:2;padding:10px 13px;border-radius:13px;background:#fff;color:var(--ink);box-shadow:var(--shadow);font-size:13px;font-weight:750}.tag-one{left:0;top:66px}.tag-two{right:-2px;bottom:47px}.section{padding:82px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.kicker{color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.section h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.055em;line-height:1.08;margin:9px 0 0}.section-head p{max-width:470px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-30px;position:relative;z-index:2}.stat{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:28px;letter-spacing:-.05em;color:var(--green)}.stat span{color:var(--muted);font-size:13px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#edf5e6;font-size:22px;margin-bottom:17px}.card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.025em}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-flex;margin-top:16px;padding:5px 9px;border-radius:999px;background:#f0f3ed;color:#566359;font-size:11px;font-weight:750}.tag.current{background:#e8f4dc;color:#35623e}.dark-section{background:var(--dark);color:white}.dark-section .kicker{color:var(--lime)}.dark-section .section-head p{color:#b4c5b9}.architecture{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;align-items:stretch;gap:10px}.arch-card{padding:24px;border:1px solid #ffffff24;background:#ffffff09;border-radius:18px}.arch-card .icon{background:#c8ed761a}.arch-card h3{margin:0 0 8px}.arch-card p{color:#bdcbbf;font-size:14px;margin:0}.arch-arrow{display:grid;place-items:center;color:var(--lime);font-size:26px}.note{margin-top:20px;padding:14px 17px;background:#fff6d51a;border:1px solid #f4d06b45;border-radius:14px;color:#f2e7bd;font-size:13px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery figure{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.gallery img{display:block;width:100%;height:310px;object-fit:cover;background:#e8eee5;cursor:zoom-in;transition:transform .35s}.gallery figure:hover img{transform:scale(1.025)}.gallery figcaption{padding:16px 19px;font-weight:750}.gallery figcaption span{display:block;color:var(--muted);font-size:13px;font-weight:450;margin-top:3px}.plan-gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.plan-gallery figure{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px}.plan-gallery img{width:100%;height:250px;object-fit:contain;background:#f1f1ec;cursor:zoom-in}.plan-gallery figcaption{padding:12px 17px;font-size:14px;font-weight:700}.timeline{position:relative;display:grid;gap:0;margin-top:12px}.timeline:before{content:"";position:absolute;left:151px;top:13px;bottom:20px;width:2px;background:#dce6d6}.event{display:grid;grid-template-columns:130px 42px 1fr;gap:20px;padding:0 0 27px;position:relative}.event time{font-weight:800;font-size:13px;text-align:right;padding-top:3px;color:var(--green)}.dot{width:14px;height:14px;border-radius:50%;background:var(--green);border:4px solid #e1efda;z-index:1;justify-self:center;margin-top:4px}.event-content{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 19px}.event-content h3{font-size:16px;margin:0 0 4px}.event-content p{margin:0;color:var(--muted);font-size:13px}.countdown{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;border-radius:20px;background:#e8f2de;margin-top:12px}.countdown strong{font-size:19px}.countdown span{color:#50624f;font-size:14px}.count-number{font-size:34px;font-weight:850;letter-spacing:-.05em;color:var(--green);white-space:nowrap}.roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.person{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.person-top{display:flex;align-items:center;gap:13px;margin-bottom:16px}.avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#e7f2dc;font-size:23px}.person h3{margin:0;font-size:19px}.person small{color:var(--muted)}.person ul{padding-left:19px;margin:0;color:#526057;font-size:14px}.person li{padding:4px 0}.status-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.status{display:flex;gap:12px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:15px}.status-icon{font-size:20px}.status strong{display:block;font-size:14px}.status span{display:block;font-size:12px;color:var(--muted)}.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.idea{padding:20px;background:#fff;border:1px solid var(--line);border-radius:17px}.idea b{display:block;margin:7px 0 4px}.idea p{font-size:13px;color:var(--muted);margin:0}.idea .idea-icon{font-size:22px}.source-list{display:flex;flex-wrap:wrap;gap:10px}.source-list a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;font-size:13px;font-weight:700}.source-list a:hover{border-color:var(--green);color:var(--green)}.footer{background:var(--dark);color:#c0cec2;padding:28px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer a{color:var(--lime);text-decoration:none}.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border:0;border-radius:50%;background:var(--lime);color:var(--dark);font-size:20px;font-weight:900;box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}.to-top.show{opacity:1;pointer-events:auto}.lightbox{position:fixed;inset:0;background:#07120de8;z-index:30;display:none;place-items:center;padding:24px}.lightbox.open{display:grid}.lightbox img{max-width:min(1100px,96vw);max-height:88vh;object-fit:contain;border-radius:12px}.lightbox button{position:absolute;right:24px;top:18px;background:none;border:0;color:white;font-size:36px;cursor:pointer}.smallprint{color:var(--muted);font-size:12px;margin-top:15px}
+    @media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:20px;padding:65px 0 55px}.hero-art{min-height:290px}.navlinks{gap:12px}.navlinks a:not(.nav-cta){display:none}.stats{grid-template-columns:repeat(2,1fr)}.architecture{grid-template-columns:1fr}.arch-arrow{transform:rotate(90deg);height:20px}.grid-3,.idea-grid{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:12px}.timeline:before{left:100px}.event{grid-template-columns:80px 40px 1fr;gap:10px}.event time{font-size:12px}.gallery img{height:240px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:62px}.hero h1{font-size:54px}.hero p{font-size:16px}.section{padding:62px 0}.stats{gap:9px}.stat{padding:16px}.stat strong{font-size:24px}.grid-3,.idea-grid,.gallery,.plan-gallery,.roles,.status-list{grid-template-columns:1fr}.gallery img{height:230px}.plan-gallery img{height:220px}.countdown{align-items:flex-start;flex-direction:column;padding:20px}.event{grid-template-columns:66px 24px 1fr;gap:7px}.timeline:before{left:78px}.event-content{padding:13px}.footer-inner{align-items:flex-start;flex-direction:column}.floating-tag{font-size:11px}.tag-one{left:-5px}.tag-two{right:-4px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Hauptnavigation">
+      <a class="brand" href="#start" style="text-decoration:none"><span class="brand-mark">🌱</span> OmniCrop</a>
+      <div class="navlinks"><a href="#projekt">Projekt</a><a href="#technik">Technik</a><a href="#galerie">Galerie</a><a href="#fahrplan">Fahrplan</a><a class="nav-cta" href="https://github.com/lzwdev/OmniCrop">GitHub ↗</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="eyebrow"><i class="pulse"></i> Smart Farming · Projekt 2026/27</span>
+          <h1>Wachsen lassen.<br><em>Smart.</em></h1>
+          <p>OmniCrop verbindet Gewächshausbau und Arduino-Technik zu einem Smart-Farming-Projekt. Hier findest du Überblick, Planung, technische Basis und die nächsten Meilensteine.</p>
+          <div class="actions"><a class="btn btn-primary" href="#projekt">Projekt entdecken <span>↓</span></a><a class="btn btn-ghost" href="#galerie">Bilder ansehen</a></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration eines Gewächshauses"><div class="orbit"></div><span class="sun">☀️</span><div class="floating-tag tag-one">🌡️ Pflanzen im Blick</div><div class="floating-tag tag-two">♻️ Ressourcen bewusst nutzen</div><div class="glasshouse"><div class="house-roof"></div><div class="house-body"><div class="plant"><i></i></div></div><div class="house-base"></div></div></div>
+      </div>
+    </section>
 
+    <div class="wrap stats" aria-label="Projekt in Zahlen">
+      <div class="stat"><strong>2</strong><span>Projektmitglieder</span></div><div class="stat"><strong>3</strong><span>Projektbausteine: Bau, Code, Analyse</span></div><div class="stat"><strong>09. Jan</strong><span>Abgabe des Berichts 2027</span></div><div class="stat"><strong>12. März</strong><span>Fulda Congress · Automation</span></div>
+    </div>
+
+    <section class="section" id="projekt"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Die Idee</span><h2>Ein Gewächshaus, das<br>mitdenkt.</h2></div><p>OmniCrop ist ein gemeinsames Smart-Farming-Vorhaben. Das Team plant und baut ein Gewächshaus, entwickelt die Arduino-Steuerung und untersucht, wie sich passende Bedingungen für Pflanzen einstellen lassen.</p></div>
+      <div class="grid-3">
+        <article class="card"><div class="icon">🏗️</div><h3>Gewächshaus</h3><p>Planung und Bau einer passenden Konstruktion. Zwei Entwurfsoptionen und Planungsbilder sind in der Galerie dokumentiert.</p><span class="tag current">Im Projektfahrplan</span></article>
+        <article class="card"><div class="icon">🔌</div><h3>Elektronik & Code</h3><p>Arduino GIGA R1 WiFi als technische Basis. Der vorhandene Sketch verbindet das Board mit WLAN und stellt einen einfachen HTTP-Status bereit.</p><span class="tag current">Prototyp vorhanden</span></article>
+        <article class="card"><div class="icon">🌿</div><h3>Pflanzen & Analyse</h3><p>Geeignete Sollwerte anhand von Pflanzenanalysen konfigurieren und Wachstum beobachten. Sensorik und Messreihen sind nächste Entwicklungsschritte.</p><span class="tag">Weiterzuentwickeln</span></article>
+      </div>
+    </div></section>
+
+    <section class="section dark-section" id="technik"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Technischer Überblick</span><h2>Vom Gewächshaus<br>zur Anzeige.</h2></div><p>Der aktuelle Code ist ein erster Verbindungstest – die folgende Darstellung trennt klar zwischen bereits vorhandenem Prototyp und geplanten Ausbaustufen.</p></div>
+      <div class="architecture">
+        <article class="arch-card"><div class="icon">🌱</div><h3>Gewächshaus</h3><p>Pflanzenumgebung. Künftige Sensoren können Messwerte wie Temperatur oder Feuchtigkeit erfassen.</p></article><div class="arch-arrow" aria-hidden="true">→</div>
+        <article class="arch-card"><div class="icon">🧠</div><h3>Arduino GIGA R1 WiFi</h3><p>Verbinden mit WLAN und HTTP-Server auf Port 80. Der vorhandene Test liefert Beispieltext, darunter einen festen Temperaturwert.</p></article><div class="arch-arrow" aria-hidden="true">→</div>
+        <article class="arch-card"><div class="icon">💻</div><h3>Web-Frontend</h3><p>Diese Projektseite fasst Planung und Technik zusammen. Eine Live-Anbindung an Messwerte ist im Repository noch nicht umgesetzt.</p></article>
+      </div>
+      <div class="note"><strong>Wichtig:</strong> „24 °C“ im bestehenden Arduino-Sketch ist ein fest codierter Beispielwert und kein ausgelesener Sensorwert. WLAN-Zugangsdaten werden hier absichtlich nicht veröffentlicht. Bitte echte Zugangsdaten nicht in öffentliche Commits einchecken.</div>
+    </div></section>
+
+    <section class="section" id="galerie"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Einblicke</span><h2>Planung wird greifbar.</h2></div><p>Die Originalbilder liegen im Repository unter <code>/Documents</code>. Bild anklicken, um es groß anzusehen.</p></div>
+      <div class="gallery">
+        <figure><img src="Documents/Konstruktion%20Option%201.jpg" alt="Entwurf der Gewächshaus-Konstruktion – Option 1" loading="lazy"><figcaption>Konstruktion · Option 1<span>Entwurfsvariante für das Gewächshaus</span></figcaption></figure>
+        <figure><img src="Documents/Konstruktion%20Option%202.jpg" alt="Entwurf der Gewächshaus-Konstruktion – Option 2" loading="lazy"><figcaption>Konstruktion · Option 2<span>Im README als Bauoption hervorgehoben</span></figcaption></figure>
+      </div>
+      <div class="plan-gallery">
+        <figure><img src="Documents/Planung-1.jpeg" alt="Projektplanung – Seite 1" loading="lazy"><figcaption>Projektplanung · Seite 1</figcaption></figure>
+        <figure><img src="Documents/Planung-2.jpeg" alt="Projektplanung – Seite 2" loading="lazy"><figcaption>Projektplanung · Seite 2</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section class="section" style="background:#edf1e8" id="fahrplan"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Roadmap</span><h2>Gemeinsam Schritt<br>für Schritt.</h2></div><p>Termine und Aufgaben aus dem Projekt-README. Einige Zuständigkeiten und Programmpunkte sind dort ausdrücklich noch offen oder vorläufig.</p></div>
+      <div class="timeline">
+        <article class="event"><time>29. Nov. 2026</time><i class="dot"></i><div class="event-content"><h3>Projektstart · 1. Advent</h3><p>Erste Planung und Materialliste.</p></div></article>
+        <article class="event"><time>5. Dez. 2026</time><i class="dot"></i><div class="event-content"><h3>Fehler korrigieren & Gewächshaus bauen</h3><p>Funktion testen und Bau beginnen; der Bau soll gefilmt werden.</p></div></article>
+        <article class="event"><time>12. Dez. 2026</time><i class="dot"></i><div class="event-content"><h3>Bau fertigstellen & Programmierung starten</h3><p>Energiesparende Komponenten brainstormen; Standort und Wachstumsanalyse klären.</p></div></article>
+        <article class="event"><time>19. Dez. 2026</time><i class="dot"></i><div class="event-content"><h3>Bericht und Dokumentation</h3><p>Methodik, Einführung, Aufbau und Beschreibung ausarbeiten.</p></div></article>
+        <article class="event"><time>24. Dez.–7. Jan.</time><i class="dot"></i><div class="event-content"><h3>Ferien · Ergebnisse & Frontend</h3><p>Ergebnisse ergänzen und geeignete Pflanzenwerte anhand von Analysen konfigurieren.</p></div></article>
+        <article class="event"><time>9. Jan. 2027</time><i class="dot"></i><div class="event-content"><h3>Abgabe des Berichts</h3><p>Wichtiger Projektmeilenstein.</p></div></article>
+        <article class="event"><time>16.–17. Jan.</time><i class="dot"></i><div class="event-content"><h3>Tisch, Poster & Präsentation</h3><p>Präsentationsmaterialien vorbereiten; außerdem Video und Quiz.</p></div></article>
+        <article class="event"><time>30.–31. Jan.</time><i class="dot"></i><div class="event-content"><h3>Planung noch offen</h3><p>Aufgaben laut Roadmap: „Open / To be determined“.</p></div></article>
+        <article class="event"><time>6.–7. Feb.</time><i class="dot"></i><div class="event-content"><h3>Generalprobe</h3><p>Präsentation üben und Poster sowie offene Aufgaben abschließen.</p></div></article>
+        <article class="event"><time>13.–14. Feb.</time><i class="dot"></i><div class="event-content"><h3>Jugend forscht · Bielefeld</h3><p>Wettbewerb im Science Workshop; genauer Zeitplan noch zu bestätigen.</p></div></article>
+        <article class="event"><time>27. Feb.–12. März</time><i class="dot"></i><div class="event-content"><h3>Analyse & Fulda Congress</h3><p>Weitere Verbesserungen und Automatisierung; Fulda Congress am 12. März 2027.</p></div></article>
+      </div>
+      <div class="countdown"><div><strong>Nächster Bericht-Meilenstein</strong><br><span>Abgabe am 9. Januar 2027 · Countdown wird automatisch berechnet.</span></div><div class="count-number" id="countdown" aria-live="polite">—</div></div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Team</span><h2>Aufgaben, die<br>zusammenwachsen.</h2></div><p>Die Arbeitsteilung folgt der Übersicht im Repository. Das Team kann die Zuordnung im README jederzeit aktualisieren.</p></div>
+      <div class="roles">
+        <article class="person"><div class="person-top"><div class="avatar">🛠️</div><div><h3>Mohamed</h3><small>Technik, Bericht & Präsentation</small></div></div><ul><li>Fehler korrigieren und testen</li><li>Energiesparende Komponenten brainstormen</li><li>Programmierung</li><li>Bericht, Methodik und Einführung</li><li>Tisch, Poster und Generalprobe vorbereiten</li></ul></article>
+        <article class="person"><div class="person-top"><div class="avatar">🎥</div><div><h3>Zhenwei</h3><small>Konstruktion, Frontend & Analyse</small></div></div><ul><li>Gewächshaus bauen und Material planen</li><li>Frontend entwickeln und verbessern</li><li>Video, Präsentation und Quiz</li><li>Bericht vervollständigen</li><li>Analyse und Konfiguration</li></ul></article>
+      </div>
+    </div></section>
+
+    <section class="section" style="background:#edf1e8"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Projektstatus</span><h2>Was schon da ist –<br>und was noch kommt.</h2></div><p>Diese Übersicht orientiert sich am aktuell im Repository sichtbaren Stand. Sie behauptet keine Funktionen, die der vorhandene Code noch nicht implementiert.</p></div>
+      <div class="status-list">
+        <div class="status"><span class="status-icon">✅</span><div><strong>WLAN- und HTTP-Testsketch</strong><span>Einfacher Webserver mit Beispielantwort vorhanden.</span></div></div>
+        <div class="status"><span class="status-icon">✅</span><div><strong>Konstruktions- und Planungsbilder</strong><span>Vier Bilddateien in /Documents.</span></div></div>
+        <div class="status"><span class="status-icon">🧪</span><div><strong>Sensorwerte & echte Messdaten</strong><span>Im vorliegenden Sketch noch nicht angebunden.</span></div></div>
+        <div class="status"><span class="status-icon">🧭</span><div><strong>Live-Dashboard für Pflanzen</strong><span>Gute nächste Ausbaustufe für das Frontend.</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="section"><div class="wrap">
+      <div class="section-head"><div><span class="kicker">Ausblick</span><h2>Nächste sinnvolle<br>Ausbauschritte.</h2></div><p>Ideen für die weitere Entwicklung – als Vorschläge, nicht als bereits vorhandene Funktionen.</p></div>
+      <div class="idea-grid">
+        <article class="idea"><span class="idea-icon">🌡️</span><b>Sensoren integrieren</b><p>Temperatur- und Feuchtigkeitssensoren auslesen und Messwerte mit Zeitstempel erfassen.</p></article>
+        <article class="idea"><span class="idea-icon">📊</span><b>Messwerte sichtbar machen</b><p>Ein klarer JSON-Endpunkt macht echte Werte für ein Web-Dashboard nutzbar.</p></article>
+        <article class="idea"><span class="idea-icon">💧</span><b>Bewässerung testen</b><p>Ein möglicher späterer Schritt: Pflanzenbedarf untersuchen und eine sichere Steuerung planen.</p></article>
+        <article class="idea"><span class="idea-icon">🔋</span><b>Energieverbrauch betrachten</b><p>Strombedarf verschiedener Komponenten vergleichen und energiesparende Lösungen bewerten.</p></article>
+        <article class="idea"><span class="idea-icon">🧪</span><b>Versuch dokumentieren</b><p>Pflanzen, Bedingungen, Messintervall und Beobachtungen nachvollziehbar protokollieren.</p></article>
+        <article class="idea"><span class="idea-icon">🔐</span><b>Zugangsdaten schützen</b><p>WLAN-Passwort aus dem Sketch entfernen und lokal bzw. sicher konfigurieren.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" style="padding-top:10px"><div class="wrap"><div class="section-head"><div><span class="kicker">Weiterlesen</span><h2>Projektdateien.</h2></div><p>Direkt zu den Quellen und dem Code im GitHub-Repository.</p></div><div class="source-list"><a href="README.md">📄 README & Roadmap</a><a href="Code/Backend/WiFi_Connection.ino">🧩 WiFi-Backend</a><a href="Code/Frontend/index.html">🖥️ Frontend-Prototyp</a><a href="Documents/">🖼️ Dokumente & Bilder</a><a href="https://github.com/lzwdev/OmniCrop">↗ Repository auf GitHub</a></div><p class="smallprint">Die Angaben zu Projekt, Aufgaben und Terminen wurden aus den Repository-Dateien übernommen. Stand und Termine bei Änderungen bitte im README pflegen.</p></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>🌱 OmniCrop · Smart Farming 2026/27</span><span>Gemacht für ein grüneres Morgen · <a href="#start">Zurück nach oben ↑</a></span></div></footer>
+  <button class="to-top" aria-label="Zurück nach oben" title="Zurück nach oben">↑</button>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Bildvorschau"><button aria-label="Bild schließen">×</button><img alt=""></div>
+  <script>
+    (()=>{
+      const target=new Date('2027-01-09T23:59:59');
+      const countdown=document.getElementById('countdown');
+      function updateCountdown(){const diff=target-Date.now();if(diff<=0){countdown.textContent='Abgabetag erreicht';return}const days=Math.floor(diff/86400000);const hours=Math.floor(diff%86400000/3600000);countdown.textContent=`${days} Tage · ${hours} Std.`}
+      updateCountdown();setInterval(updateCountdown,60000);
+      const topButton=document.querySelector('.to-top');window.addEventListener('scroll',()=>topButton.classList.toggle('show',window.scrollY>500),{passive:true});topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+      const box=document.querySelector('.lightbox'),boxImg=box.querySelector('img');function closeBox(){box.classList.remove('open');document.body.style.overflow=''}
+      document.querySelectorAll('.gallery img,.plan-gallery img').forEach(img=>img.addEventListener('click',()=>{boxImg.src=img.src;boxImg.alt=img.alt;box.classList.add('open');document.body.style.overflow='hidden'}));box.querySelector('button').addEventListener('click',closeBox);box.addEventListener('click',e=>{if(e.target===box)closeBox()});window.addEventListener('keydown',e=>{if(e.key==='Escape')closeBox()});
+    })();
+  </script>
+</body>
+</html>
