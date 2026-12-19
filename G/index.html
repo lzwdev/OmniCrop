@@ -117,10 +117,10 @@ const MAPS=[
 {n:'Schneeberge',h:(x,z)=>2.5*Math.sin(x*.07)*Math.cos(z*.06)+8*Math.exp(-((x-30)**2+(z-20)**2)/500)+8*Math.exp(-((x+35)**2+(z+25)**2)/500)+6*Math.exp(-(x**2+(z+60)**2)/400)+6*Math.exp(-(x**2+(z-58)**2)/400),sky:0xb6c6d6,tex:(x,w,h)=>{x.fillStyle='#e8eef4';x.fillRect(0,0,w,h);for(let i=0;i<2500;i++){x.fillStyle=`hsl(210,${10+R()*25}%,${78+R()*18}%)`;x.fillRect(R()*w,R()*h,2+R()*3,2+R()*3)}},vc:k=>[.9+.1*k,.95+.05*k,1],houses:[[-45,20],[45,-20],[10,10]],rocks:34,trees:48,bush:20,bc:0x4a6a5a,tc:0x1f4a3a},
 {n:'Stadtruinen',h:(x,z)=>1.2*Math.sin(x*.08)*Math.cos(z*.07),sky:0xa9b4bd,tex:(x,w,h)=>{x.fillStyle='#6a6d70';x.fillRect(0,0,w,h);for(let i=0;i<2500;i++){x.fillStyle=`hsl(210,5%,${30+R()*22}%)`;x.fillRect(R()*w,R()*h,2+R()*3,2+R()*3)}},vc:k=>[.8,.8,.82],houses:[[-50,-30],[-25,-35],[25,-35],[50,-30],[-50,25],[-25,35],[25,35],[50,25],[-12,-12],[12,12],[-35,0],[35,0],[0,-50],[0,50]],rocks:10,trees:4,bush:10,bc:0x55664a,tc:0x3a4a3a}];
 const SPEC={
-light:{n:'Leichter Panzer',info:'Schnell, wendig, dünn gepanzert',hp:420,v:17,acc:12,turn:2.3,trot:1.7,rel:5,dmg:300,heDmg:380,pen:110,hePen:40,ar:[35,22,15],sc:.85,cal:75,turretMax:Math.PI,shellSpeed:160,heSpeed:.7,heSplash:3.5,reload:5},
-medium:{n:'Mittlerer Panzer',info:'Ausgewogen in allen Bereichen',hp:760,v:12,acc:8,turn:1.7,trot:1.2,rel:5,dmg:350,heDmg:440,pen:145,hePen:55,ar:[80,50,32],sc:1,cal:90,turretMax:Math.PI,shellSpeed:150,heSpeed:.7,heSplash:4.5,reload:5},
-heavy:{n:'Schwerer Panzer',info:'Langsam, zäh, harter Einschlag',hp:1250,v:7.5,acc:4.5,turn:1.1,trot:.8,rel:8,dmg:400,heDmg:500,pen:180,hePen:70,ar:[170,90,55],sc:1.2,cal:105,turretMax:Math.PI,shellSpeed:140,heSpeed:.7,heSplash:5.5,reload:8},
-td:{n:'Jagdpanzer',info:'Langsam, enormer Schaden, 150mm Kanone, 10s Nachladen, Turm nur ±75°',hp:700,v:7,acc:4,turn:.9,trot:.5,rel:10,dmg:580,heDmg:900,pen:200,hePen:90,ar:[110,55,30],sc:1.05,cal:150,turretMax:Math.PI*0.42,shellSpeed:130,heSpeed:.65,heSplash:8.0,reload:10}};
+light:{n:'Leichter Panzer',info:'Schnell, wendig, dünn gepanzert',hp:2000,v:17,acc:12,turn:2.3,trot:1.7,rel:5,dmg:300,heDmg:380,pen:110,hePen:40,ar:[35,22,15],sc:.85,cal:75,turretMax:Math.PI,shellSpeed:160,heSpeed:.7,heSplash:3.5,reload:5},
+medium:{n:'Mittlerer Panzer',info:'Ausgewogen in allen Bereichen',hp:2200,v:12,acc:8,turn:1.7,trot:1.2,rel:5,dmg:350,heDmg:440,pen:145,hePen:55,ar:[80,50,32],sc:1,cal:90,turretMax:Math.PI,shellSpeed:150,heSpeed:.7,heSplash:4.5,reload:5},
+heavy:{n:'Schwerer Panzer',info:'Langsam, zäh, harter Einschlag',hp:3000,v:7.5,acc:4.5,turn:1.1,trot:.8,rel:8,dmg:400,heDmg:500,pen:180,hePen:70,ar:[170,90,55],sc:1.2,cal:105,turretMax:Math.PI,shellSpeed:140,heSpeed:.7,heSplash:5.5,reload:8},
+td:{n:'Jagdpanzer',info:'Langsam, enormer Schaden, 150mm Kanone, 10s Nachladen, Turm nur ±75°',hp:1900,v:7,acc:4,turn:.9,trot:.5,rel:10,dmg:580,heDmg:900,pen:200,hePen:90,ar:[110,55,30],sc:1.05,cal:150,turretMax:Math.PI*0.42,shellSpeed:130,heSpeed:.65,heSplash:8.0,reload:10}};
 const NM={light:'Wiesel L-35',medium:'Panther M-50',heavy:'Koloss H-90',td:'Jäger J-75'};
 const obs=[];let ring,NT=5,mapId=0,ramF=0,fastMode=0,partMax=500;
 let rot=0,rotOK=1;
@@ -592,7 +592,7 @@ function endGame(){
 }
 
 /* ========== GARAGE ========== */
-const mx={v:17,hp:1250,ar:170,dmg:600,rel:5};
+const mx={v:17,hp:3000,ar:170,dmg:600,rel:5};
 for(const k in SPEC){
  const s=SPEC[k],d=document.createElement('div'),r=(l,p)=>`<div class="row">${l}<div class="bar"><i style="width:${clamp(p,0,1)*100}%"></i></div></div>`;
  d.className='card';d.dataset.k=k;
