@@ -42,20 +42,43 @@ button{font:700 16px inherit;padding:12px 34px;background:#ffb020;border:0;borde
 html.rot body{position:fixed;left:0;top:0;width:100vh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}html.rot #rot{display:none!important}
 @media (pointer:coarse){.card{width:23vw}}
 #fps{position:fixed;top:8px;right:12px;font-size:11px;font-weight:700;color:#7f7;background:#000a;padding:2px 7px;border-radius:4px;z-index:10;font-family:monospace;pointer-events:none}
-#settingsBtn{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#1b222ccc;border:2px solid #667;border-radius:8px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;z-index:20;color:#fff}
-#settingsPanel{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:#0e141aee;border:2px solid #345;border-radius:12px;padding:18px 24px;display:none;flex-direction:column;gap:10px;z-index:21;min-width:340px;max-width:90vw;box-shadow:0 8px 32px #000c}
-#settingsPanel h2{margin:0 0 6px;font-size:16px;letter-spacing:2px;color:#ffb020;text-align:center}
-.setRow{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;padding:6px 0;border-bottom:1px solid #223}
+
+/* ---------- Einstellungs-Button: rechts an der Seite, kompakt ---------- */
+#settingsBtn{position:absolute;top:14px;right:14px;background:#1b222ccc;border:2px solid #667;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;z-index:20;color:#fff;display:flex;align-items:center;gap:4px;line-height:1}
+#settingsBtn:hover{border-color:#ffb020}
+#settingsBtn .ico{font-size:16px;line-height:1}
+@media (pointer:coarse){
+ #settingsBtn{top:8px;right:8px;font-size:11px;padding:5px 8px;border-radius:6px}
+ #settingsBtn .ico{font-size:14px}
+}
+
+/* ---------- Panel: Slide-in von rechts, schmal ---------- */
+#settingsPanel{position:absolute;top:0;right:0;bottom:0;width:min(300px,80vw);background:#0e141aee;border-left:2px solid #345;padding:16px 16px 16px 18px;display:none;flex-direction:column;gap:10px;z-index:21;box-shadow:-8px 0 32px #000c;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#settingsPanel.open{display:flex}
+#settingsPanel h2{margin:0 0 4px;font-size:14px;letter-spacing:1.5px;color:#ffb020;text-align:left;padding-right:28px}
+#settingsPanel::-webkit-scrollbar{width:5px}
+#settingsPanel::-webkit-scrollbar-thumb{background:#345;border-radius:3px}
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;border-bottom:1px solid #223}
 .setRow:last-child{border-bottom:0}
-.setRow label{flex:1;cursor:pointer;color:#cde}
+.setRow label{flex:1;cursor:pointer;color:#cde;line-height:1.3}
 .setRow input[type=checkbox]{display:none}
-.setRow .swt{width:42px;height:22px;border-radius:11px;background:#556;position:relative;transition:.2s;flex-shrink:0;cursor:pointer}
-.setRow .swt::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.setRow .swt{width:38px;height:20px;border-radius:10px;background:#556;position:relative;transition:.2s;flex-shrink:0;cursor:pointer}
+.setRow .swt::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
 .setRow input:checked+.swt{background:#e0483e}
-.setRow input:checked+.swt::after{left:23px}
-.setRow select{background:#223;color:#fff;border:1px solid #556;border-radius:4px;padding:5px 10px;font-size:13px;cursor:pointer}
-#settingsClose{position:absolute;top:8px;right:12px;background:none;border:0;color:#9ab;font-size:20px;cursor:pointer;padding:4px 8px;font-weight:700}
-@media (pointer:coarse){#settingsBtn{top:8px;font-size:12px;padding:6px 14px}#settingsPanel{top:48px;padding:14px 18px;min-width:280px}}
+.setRow input:checked+.swt::after{left:20px}
+.setRow select{background:#223;color:#fff;border:1px solid #556;border-radius:4px;padding:4px 8px;font-size:12px;cursor:pointer;max-width:120px}
+#settingsClose{position:absolute;top:10px;right:12px;background:none;border:0;color:#9ab;font-size:22px;cursor:pointer;padding:2px 6px;font-weight:700;line-height:1}
+#settingsClose:hover{color:#fff}
+@media (pointer:coarse){
+ #settingsPanel{width:min(260px,72vw);padding:12px 12px 12px 14px;gap:8px}
+ #settingsPanel h2{font-size:12px;margin-bottom:2px}
+ .setRow{font-size:11px;padding:6px 0}
+ .setRow .swt{width:34px;height:18px}
+ .setRow .swt::after{width:14px;height:14px}
+ .setRow input:checked+.swt::after{left:18px}
+ .setRow select{font-size:11px;padding:3px 6px;max-width:100px}
+ #settingsClose{font-size:20px;top:8px;right:8px}
+}
 </style></head><body>
 <canvas id="xh"></canvas><div id="scope"></div><div id="vig"></div><div id="fps"></div>
 <div id="hud">
@@ -66,18 +89,18 @@ html.rot body{position:fixed;left:0;top:0;width:100vh;height:100vw;transform-ori
  <div id='hits'></div><div id='bars'></div><div id='am'><div id='a0' class='ab'><b>AP</b><u id='c0'></u></div><div id='a1' class='ab'><b>HE</b><u id='c1'></u></div><div id='a4' class='ab'><b>+</b><u id='c4'></u></div></div><div id='nums'></div>
 </div>
 <div id="garage"><h1>HANGAR</h1>
- <div id="settingsBtn">⚙ EINSTELLUNGEN</div>
+ <div id="settingsBtn"><span class="ico">⚙</span><span>Einstellungen</span></div>
  <div id="settingsPanel">
   <button id="settingsClose">×</button>
   <h2>EINSTELLUNGEN</h2>
   <div class="setRow"><label for="mapS">Karte</label><select id="mapS"></select></div>
   <div class="setRow"><label for="szS">Modus</label><select id="szS"><option value="0">5 vs 5</option><option value="1">10 vs 10</option><option value="2">20 vs 20</option></select></div>
-  <div class="setRow"><label for="armT">Panzerungsanzeige (Rote Flächen)</label><input type="checkbox" id="armT"><i class="swt"></i></div>
+  <div class="setRow"><label for="armT">Panzerungsanzeige</label><input type="checkbox" id="armT"><i class="swt"></i></div>
   <div class="setRow"><label for="recT">Kanonen-Rückstoß</label><input type="checkbox" id="recT"><i class="swt"></i></div>
   <div class="setRow"><label for="rotT">Bild selbst drehen</label><input type="checkbox" id="rotT" checked><i class="swt"></i></div>
-  <div class="setRow"><label for="fastT">Fast-Mode (mehr FPS)</label><input type="checkbox" id="fastT"><i class="swt"></i></div>
-  <div class="setRow"><label for="assistT">Aim-Assist Mobile v2 (Gegner-Lock)</label><input type="checkbox" id="assistT"><i class="swt"></i></div>
-  <div class="setRow"><label for="rimT">Roter/Grüner Rand bei Berührung</label><input type="checkbox" id="rimT"><i class="swt"></i></div>
+  <div class="setRow"><label for="fastT">Fast-Mode</label><input type="checkbox" id="fastT"><i class="swt"></i></div>
+  <div class="setRow"><label for="assistT">Aim-Assist v2</label><input type="checkbox" id="assistT"><i class="swt"></i></div>
+  <div class="setRow"><label for="rimT">Rand bei Berührung</label><input type="checkbox" id="rimT"><i class="swt"></i></div>
  </div>
  <div id="cards"></div>
  <div style="text-align:center"><button id="go">GEFECHT STARTEN</button><p class="help">W/S fahren · A/D Wanne drehen · Maus Turm &amp; Kanone · Linksklick schießen · Shift/Rechtsklick Scharfschützenmodus · 1 AP / 2 HE · 4 Reparatur<br>5 gegen 5 – vernichte alle Gegner oder nimm die Basis in der Kartenmitte ein.</p></div></div>
@@ -115,7 +138,6 @@ let jid=null,jo=[0,0],aid=null,ap=[0,0];
 let gsx=0,gsy=0,grr=20,gon=0;
 let fpsT=0,fpsN=0,fpsV=0,last=0;
 let AC=null,mg=null,rev=null,nb=null,eng=null,engG=null;
-/* ct MUSS vor den Touch-Listenern definiert sein */
 const ct=e=>[...e.changedTouches].map(t=>rot?{identifier:t.identifier,clientX:t.clientY,clientY:CW()-t.clientX}:t);
 
 /* ========== RENDERER ========== */
@@ -474,7 +496,7 @@ function updHits(dt){
 
 /* ========== SPIELSCHLEIFE ========== */
 function step(dt){
- if(!P||P.dead===undefined)return;
+ if(!P)return;
  if(!P.dead)drive(P,clamp((keys.KeyW?1:0)-(keys.KeyS?1:0)-joy.y,-1,1),clamp((keys.KeyA?1:0)-(keys.KeyD?1:0)-joy.x,-1,1),dt);
  for(const t of tanks){if(t.dead)continue;if(t.ai)aiStep(t,dt);t.rmc=Math.max(0,(t.rmc||0)-dt);const r0=t.rel;t.rel=Math.max(0,t.rel-dt);if(t===P&&r0>0&&t.rel==0)snd('click',.7)}
  P.rcd=Math.max(0,(P.rcd||0)-dt);
@@ -586,8 +608,8 @@ pick('medium');
 
 MAPS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.n;$('mapS').appendChild(o)});
 $('mapS').onchange=()=>{mapId=+$('mapS').value;buildWorld(MAPS[mapId]);mmBuild();pick(sel)};
-$('settingsBtn').onclick=()=>{const p=$('settingsPanel');p.style.display=p.style.display=='flex'?'none':'flex'};
-$('settingsClose').onclick=()=>{$('settingsPanel').style.display='none'};
+$('settingsBtn').onclick=()=>{$('settingsPanel').classList.toggle('open')};
+$('settingsClose').onclick=()=>{$('settingsPanel').classList.remove('open')};
 
 const fastChk=$('fastT');
 function applyFast(){
