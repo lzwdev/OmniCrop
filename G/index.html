@@ -32,10 +32,10 @@ button{font:700 16px inherit;padding:12px 34px;background:#ffb020;border:0;borde
 #sc{display:flex;justify-content:center;font-weight:800;font-size:18px;margin-bottom:4px}#sc b{width:34px;line-height:28px;background:#000;display:block}#sB{color:#7df06a}#sR{color:#ff5a4d}#tm{width:86px;line-height:28px;background:#3a4a5c;display:block;text-align:center}
 #bars{position:absolute;inset:0;overflow:hidden}.fb{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:11px;font-weight:700;text-shadow:0 0 3px #000;white-space:nowrap;display:none}.fb.r{color:#ff6a5d}.fb.g{color:#8be66a}
 .fb .bb{position:relative;width:90px;height:14px;background:#000b;border:1px solid #000;margin:2px auto 0}.fb .bb i{position:absolute;inset:0 auto 0 0}.fb.r .f{background:#d93a2e}.fb.g .f{background:#58b43c}.fb .tr{background:#fff;opacity:.85;transition:width .9s .35s}.fb .f{transition:width .12s}.fb .bb b{position:absolute;inset:0;font-size:10px;line-height:14px;color:#fff}
-.dm{position:absolute;left:100%;top:-3px;margin-left:10px;padding:1px 12px;font-size:16px;font-weight:800;color:#fff;transform:skewX(-18deg);transition:opacity .4s;text-shadow:none}.dm.r{background:#d93a2eee}.dm.g{background:#58b43ceee}.dm.o{background:#ff9a1aee}.dm.k{background:#111111ee;border:1px solid #666}
+.dm{position:absolute;left:100%;top:-3px;margin-left:10px;padding:1px 12px;font-size:16px;font-weight:800;color:#fff;transform:skewX(-18deg);transition:opacity .4s;text-shadow:none}.dm.r{background:#d93a2eee}.dm.g{background:#58b43cee}.dm.o{background:#ff9a1aee}.dm.k{background:#111111ee;border:1px solid #666}
 #hpw b{text-shadow:0 0 3px #000}#hpw .dm{top:-1px}#spd{position:absolute;left:-92px;bottom:0;width:86px;text-align:right;margin:0;font-size:13px}
 @media (pointer:fine){#bot{width:min(560px,70vw)}#hpw{height:22px}}
-#garage h1{display:none}#garage>div:last-child{display:contents}#garage{justify-content:flex-start;gap:12px}#go{order:-1;font-size:28px;padding:10px 64px;background:linear-gradient(#ffbe3a,#e8700a);color:#fff;text-shadow:0 2px 2px #0007;letter-spacing:3px;border-radius:6px;box-shadow:0 4px 14px #0008}#cards{margin-top:auto}.card{border-radius:4px;border:0;border-top:4px solid #345}.card.on{border-top-color:#ffb020}
+#garage h1{display:block;position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:14;margin:0}#garage>div:last-child{display:contents}#garage{justify-content:flex-start;gap:12px}#garageActions .actionBtns{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);z-index:18;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap}#go{order:-1;font-size:28px;padding:10px 64px;background:linear-gradient(#ffbe3a,#e8700a);color:#fff;text-shadow:0 2px 2px #0007;letter-spacing:3px;border-radius:6px;box-shadow:0 4px 14px #0008}#controlsBtn{background:linear-gradient(#273441,#111920);color:#eaf3fa;border:1px solid #8293a1;box-shadow:0 4px 14px #0009;font-size:15px;letter-spacing:1px;padding:12px 20px}#controlsBtn:hover{background:linear-gradient(#344657,#17232d)}#cards{margin-top:auto}.card{border-radius:4px;border:0;border-top:4px solid #345}.card.on{border-top-color:#ffb020}
 @media (pointer:coarse){#am{display:none}#go{font-size:20px;padding:6px 40px}}
 #hits{position:absolute;inset:0;overflow:hidden}.hi{position:absolute;left:50%;top:50%;width:0;height:0}.hp{position:absolute;left:-19px;top:-33vmin;width:38px;display:flex;flex-direction:column;align-items:center}
 .hp b{width:38px;height:38px;border-radius:50%;background:#d6222a;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 0 8px #000a;transition:background .3s}.hp i{width:8px;height:7vmin;background:linear-gradient(#d6222a,#d6222a00);margin-top:-2px}
@@ -109,6 +109,19 @@ button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 26px #ff9a
 .fb .bb{border-radius:7px;overflow:hidden;box-shadow:0 1px 6px #000a}
 .fb.r .f{background:linear-gradient(#ff6a5c,#c32a1e)}.fb.g .f{background:linear-gradient(#78e05a,#2f9a22)}
 .help{background:#0007;padding:8px 16px;border-radius:12px;backdrop-filter:blur(4px)}
+#nameError{min-height:18px;margin:-6px 0 0;color:#ff7777;font-size:12px;font-weight:700}
+#garage h1:after{content:'';display:block;width:70%;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#ffb020,transparent)}
+@media (pointer:coarse){#garage h1{top:8px;font-size:20px!important}}
+#compatError{display:none;position:fixed;inset:0;z-index:1000;background:#10161c;color:#fff;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;line-height:1.6}
+.infoOv{z-index:60;background:radial-gradient(ellipse at 50% 20%,#263849f2,#090d12f7);backdrop-filter:blur(8px)}
+.infoOv h2{color:#ffcb4a;font-size:clamp(22px,4vw,32px)}
+.infoCopy{width:min(640px,92vw);text-align:left;color:#e4edf5;font-size:16px;line-height:1.65}
+.infoCopy p{margin:8px 0}
+.infoCopy strong{color:#ffd36b}
+.infoActions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.infoActions button{min-height:44px}
+#tourCount{font-size:12px;letter-spacing:2px;color:#91a7b8}
+#tourTip{max-width:640px;color:#ffdc81;background:#ffb02018;border:1px solid #ffb02055;border-radius:10px;padding:10px 14px;font-size:14px}
 
 /* ===== Mobile ===== */
 html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;height:100dvh}
@@ -141,6 +154,52 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 #comp.sm .cr{padding:1px 6px;font-size:10px}#comp.sm .cr .sy{width:13px;height:13px}#comp.sm .cr .tn{width:84px;font-size:10px}
 #cT{font-size:18px;color:#ffd23a;font-weight:700}#top{pointer-events:auto}
 @media (pointer:coarse){.cr{font-size:11px;padding:2px 6px}.cr .tn{width:80px;font-size:10px}#comp .tw{max-height:66vh}}
+@media (pointer:coarse){
+ #garage{padding:max(12px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ #garage h1{top:max(8px,env(safe-area-inset-top));font-size:clamp(20px,5vw,26px)!important;letter-spacing:5px}
+ #profile{top:max(0px,env(safe-area-inset-top));max-width:34vw}
+ #settingsBtn{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));min-height:40px}
+ #modeSw{top:calc(max(44px,env(safe-area-inset-top)) + 8px)}
+ #cards{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));width:100%;margin:0;gap:10px;padding:8px max(12px,env(safe-area-inset-left)) 10px;background:linear-gradient(180deg,#0b1117cc,#070b10ed);border-top:1px solid #53677a;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+ #cards .card{flex:0 0 clamp(136px,40vw,168px);width:auto;min-height:132px;padding:8px;scroll-snap-align:center}
+ #cards .card h3{font-size:12px}
+ #cards .card .row:nth-child(n+6){display:none}
+ #go{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);min-height:48px;padding:10px clamp(24px,8vw,42px);font-size:clamp(17px,4.5vw,21px);white-space:nowrap;z-index:2}
+ #garageActions .actionBtns{top:54%;gap:8px}
+ #garageActions #go{position:static;left:auto;top:auto;transform:none;min-height:48px;padding:10px clamp(18px,5vw,34px);font-size:clamp(16px,4vw,20px)}
+ #garageActions #go:hover,#garageActions #go:active{transform:none}
+ #controlsBtn{min-height:48px;padding:10px 14px;font-size:13px}
+ #controlsBtn:hover,#controlsBtn:active{transform:none}
+ #go:hover{transform:translate(-50%,-50%)}#go:active{transform:translate(-50%,-50%) scale(.97)}
+ #bot{left:max(8px,env(safe-area-inset-left));right:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none;width:clamp(150px,52vw,210px);text-align:center}
+ #mm{left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top))}
+ #top{max-width:calc(100vw - 16px);top:max(4px,env(safe-area-inset-top));transform:translateX(-50%) scale(.9)}
+ #tb{max-width:calc(100vw - 16px);justify-content:center;flex-wrap:wrap;gap:1px}
+ #bF,#bS,#bA,#bR,#bL{min-width:48px;min-height:48px}
+ #bR{right:calc(124px + env(safe-area-inset-right,0px))}
+ #bL{right:calc(210px + env(safe-area-inset-right));bottom:calc(36px + env(safe-area-inset-bottom));width:52px;height:52px}
+ .tb{touch-action:none;user-select:none;-webkit-user-select:none}
+}
+@media (pointer:coarse){#controlsBtn{display:none}}
+@media (pointer:coarse) and (max-width:500px){#garageActions .actionBtns{flex-direction:column;gap:8px}}
+@media (pointer:coarse) and (max-height:430px){
+ #cards{max-height:40dvh;padding-top:5px;padding-bottom:5px}
+ #cards .card{min-height:112px;padding:6px}
+ #garage h1{font-size:clamp(18px,4vw,23px)!important}
+ #go{top:52%}
+ #mm{width:92px;height:92px}
+ #bot{width:clamp(140px,40vw,190px)}
+ #bR{right:calc(118px + env(safe-area-inset-right))}
+ #bL{right:calc(174px + env(safe-area-inset-right));bottom:calc(32px + env(safe-area-inset-bottom))}
+}
+@media (pointer:coarse) and (max-width:360px){
+ #profile{max-width:30vw}
+ #profile small{font-size:9px}
+ #modeSw span{padding:5px 13px}
+ #cards .card{flex-basis:138px}
+ #top{transform:translateX(-50%) scale(.82)}
+ #bL{right:calc(164px + env(safe-area-inset-right))}
+}
 </style></head><body>
 <canvas id="xh"></canvas><div id="scope"></div><div id="vig"></div><div id="fps"></div>
 <div id="hud">
@@ -169,16 +228,34 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
   <div class="setRow" id="senRow"><label for="senS">Touch-Empfindlichkeit</label><input type="range" id="senS" min="3" max="12" value="6"></div>
  </div>
  <div id="cards"></div>
- <div style="text-align:center"><button id="go">GEFECHT STARTEN</button><p class="help">W/S fahren · A/D Wanne drehen · Maus Turm &amp; Kanone · Linksklick schießen · Shift/Rechtsklick Scharfschützenmodus · 1 AP / 2 HE (Jagdpanzer: HESH) · R Nachladen · 4 Reparatur<br>Artillerie: Shift = Satellitenbild, Maus bewegen = Zielkreuz, Linksklick = Schuss</p></div></div>
+ <div id="garageActions"><div class="actionBtns"><button id="go">GEFECHT STARTEN</button><button id="controlsBtn" type="button" aria-haspopup="dialog">STEUERUNG</button></div><p class="help">W/S fahren · A/D Wanne drehen · Maus Turm &amp; Kanone · Linksklick schießen · Shift/Rechtsklick Scharfschützenmodus · 1 AP / 2 HE (Jagdpanzer: HESH) · R Nachladen · 4 Reparatur<br>Artillerie: Shift = Satellitenbild, Maus bewegen = Zielkreuz, Linksklick = Schuss</p></div></div>
 <div id="end"><h2 id="et"></h2><div id="es"></div><button onclick="location.reload()">Neues Gefecht</button></div>
 <div id="msg">Klicken, um fortzusetzen</div>
-<div id="userOv" class="ov"><h2>SPIELERNAME</h2><input id="unm" maxlength="16" placeholder="Dein Name" autocomplete="off"><button id="uok">LOS</button></div>
+<div id="userOv" class="ov" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><h2 id="nameTitle">SPIELERNAME</h2><input id="unm" maxlength="16" placeholder="Dein Name" autocomplete="nickname" aria-describedby="nameError"><div id="nameError" aria-live="polite"></div><button id="uok">LOS</button></div>
+<div id="controlsOv" class="ov infoOv" role="dialog" aria-modal="true" aria-labelledby="controlsTitle"><h2 id="controlsTitle">STEUERUNG</h2><div id="controlsContent" class="infoCopy"></div><div class="infoActions"><button id="tutorialReplay" type="button">Tutorial ansehen</button><button id="controlsClose" type="button">Schließen</button></div></div>
+<div id="tutorialOv" class="ov infoOv" role="dialog" aria-modal="true" aria-labelledby="tourTitle"><div id="tourCount"></div><h2 id="tourTitle"></h2><div id="tourText" class="infoCopy"></div><div id="tourTip"></div><div class="infoActions"><button id="tourBack" type="button">Zurück</button><button id="tourSkip" type="button">Überspringen</button><button id="tourNext" type="button">Weiter</button></div></div>
 <div id="mmOv" class="ov"><h2 id="mmT">Suche Spieler …</h2><div id="mmC"></div><div id="mmL"></div><div><button id="mmBots" style="display:none">Mit Bots starten</button> <button id="mmX">Abbrechen</button></div></div>
 <div id="comp" class="ov"><h2>TEAMAUFSTELLUNG</h2><div class="tw"><div class="th">Team A</div><div class="th r">Team B</div><div id="cL"></div><div id="cR"></div></div><div id="cT"></div></div>
-<div id="tc"><div id="jb"><i id="jk"></i></div><div class="tb" id="bF">FEUER</div><div class="tb" id="bS">ZOOM</div><div class="tb" id="bA">AP</div><div class="tb" id="bR">REPA</div><div class="tb" id="bL" style="right:200px;bottom:40px;width:52px;height:52px;display:none">LADEN</div></div>
+<div id="tc"><div id="jb"><i id="jk"></i></div><div class="tb" id="bF">FEUER</div><div class="tb" id="bS">ZOOM</div><div class="tb" id="bA">AP</div><div class="tb" id="bR">REPA</div><div class="tb" id="bL" style="display:none">LADEN</div></div>
 <div id="rot">Bitte das Gerät ins Querformat drehen ↻</div>
+<div id="compatError"><div><h2>Spiel kann nicht gestartet werden</h2><p>WebGL wird von deinem Browser oder Gerät nicht unterstützt.<br>Bitte aktualisiere den Browser oder aktiviere Hardwarebeschleunigung.</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+if(typeof THREE==='undefined'){
+ document.getElementById('compatError').style.display='flex';
+ document.getElementById('compatError').innerHTML='<div><h2>Spiel konnte nicht geladen werden</h2><p>Die 3D-Bibliothek konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite erneut.</p></div>';
+ throw new Error('Three.js konnte nicht geladen werden');
+}
+try{
+ const testCanvas=document.createElement('canvas');
+ if(!testCanvas.getContext('webgl')&&!testCanvas.getContext('experimental-webgl')){
+  document.getElementById('compatError').style.display='flex';
+  throw new Error('WebGL wird nicht unterstützt');
+ }
+}catch(e){
+ document.getElementById('compatError').style.display='flex';
+ throw e;
+}
 /* ========== PANZER-SYMBOL-SVG ========== */
 function symSVG(type,col){
  const c=col||'#fff',L=`stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`,F=`fill="${c}" fill-opacity=".28"`;
@@ -1040,6 +1117,18 @@ MAPS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textCo
 $('mapS').onchange=()=>{mapId=+$('mapS').value;buildWorld(MAPS[mapId]);mmBuild();pick(sel)};
 $('settingsBtn').onclick=()=>{$('settingsPanel').classList.toggle('open')};
 $('settingsClose').onclick=()=>{$('settingsPanel').classList.remove('open')};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('settingsPanel').classList.contains('open')){
+  $('settingsPanel').classList.remove('open');
+  $('settingsBtn').focus();
+ }
+});
+addEventListener('click',e=>{
+ if(state==='garage'||state==='comp'){
+  const sp=$('settingsPanel');
+  if(sp.classList.contains('open')&&!sp.contains(e.target)&&!$('settingsBtn').contains(e.target))sp.classList.remove('open');
+ }
+});
 /* Einstellungen schließen sich, sobald man wegblickt (Maus drehen oder Touch auf die Szene) */
 let lookAcc=0;
 addEventListener('mousemove',e=>{
@@ -1257,17 +1346,78 @@ function beginPlay(){
 /* ===== Name, Gerät, Aufstellung, Online-Matchmaking ===== */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TUTORIAL_KEY='pg_tutorial_seen_v1';
+let tutorialPending=true,tourStep=0;
+try{tutorialPending=localStorage.getItem(TUTORIAL_KEY)!=='1'}catch(e){}
+const tourSteps=isT?[
+ {title:'Willkommen im Hangar',text:'Wähle unten einen Panzer aus. In den Einstellungen kannst du Karte und Gefechtsgröße festlegen. Tippe auf „GEFECHT STARTEN“, wenn du bereit bist.',tip:'Der mittlere Panzer ist ein guter Einstieg.'},
+ {title:'Fahren und zielen',text:'Bewege den linken Daumen über die linke Bildschirmhälfte, um zu fahren und zu lenken. Ziehe rechts über den Bildschirm, um Turm und Kanone auszurichten. Halte FEUER gedrückt, um zu schießen.',tip:'ZOOM schaltet die Zielansicht um. Bei der Artillerie wechselt es in den Satellitenmodus.'},
+ {title:'Munition und Reparatur',text:'Mit AP/HE wechselst du die Munition. REPA repariert deinen Panzer. LADEN lädt bei Panzern mit Magazin manuell nach. Nutze die Minikarte und kämpfe um den markierten Basispunkt.',tip:'Du kannst das Tutorial später jederzeit über „Tutorial ansehen“ erneut öffnen.'}
+]:[
+ {title:'Willkommen im Hangar',text:'Wähle einen Panzer und stelle Karte sowie Gefechtsgröße in den Einstellungen ein. Mit „GEFECHT STARTEN“ beginnt ein Gefecht gegen Bots oder – im Online-Modus – gegen andere Spieler.',tip:'Der mittlere Panzer ist ein guter Einstieg.'},
+ {title:'Fahren und zielen',text:'W/S fährt vor und zurück. A/D dreht die Wanne. Bewege die Maus, um Turm und Kanone auszurichten. Linksklick feuert. Shift oder Rechtsklick schaltet die Zielansicht um.',tip:'Bei der Artillerie öffnet Shift den Satelliten-Zielmodus.'},
+ {title:'Munition und Reparatur',text:'Mit 1 wählst du AP, mit 2 HE. R lädt ein Magazin manuell nach, falls dein Panzer eines hat. Mit 4 reparierst du. Halte Tab gedrückt, um die Teamaufstellung zu sehen.',tip:'Achte auf Minikarte, Lebenspunkte und den umkämpften Basispunkt.'}
+];
+function renderTour(){
+ const s=tourSteps[tourStep];
+ $('tourCount').textContent='TUTORIAL · '+(tourStep+1)+' / '+tourSteps.length;
+ $('tourTitle').textContent=s.title;
+ $('tourText').textContent=s.text;
+ $('tourTip').textContent=s.tip;
+ $('tourBack').disabled=tourStep===0;
+ $('tourNext').textContent=tourStep===tourSteps.length-1?'Tutorial abschließen':'Weiter';
+}
+function openTutorial(){
+ $('controlsOv').style.display='none';
+ tourStep=0;renderTour();$('tutorialOv').style.display='flex';$('tourNext').focus();
+}
+function finishTutorial(){
+ $('tutorialOv').style.display='none';tutorialPending=false;
+ try{localStorage.setItem(TUTORIAL_KEY,'1')}catch(e){}
+}
+function openControls(){
+ const entries=isT?[
+  ['Fahren','Joystick links bewegen: vor/zurück und lenken.'],
+  ['Zielen','Auf der rechten Bildschirmhälfte wischen, um Turm und Kanone zu bewegen.'],
+  ['Feuern','FEUER gedrückt halten. ZOOM schaltet die Zielansicht um.'],
+  ['Kampf','AP/HE wechselt Munition, REPA repariert und LADEN lädt ein Magazin manuell nach.']
+ ]:[
+  ['Fahren','W/S vorwärts/rückwärts, A/D Wanne drehen.'],
+  ['Zielen & feuern','Maus bewegen zum Zielen, Linksklick zum Schießen. Shift oder Rechtsklick schaltet die Zielansicht um.'],
+  ['Kampf','1 AP, 2 HE, R Magazin nachladen, 4 reparieren. Tab gedrückt halten für die Teamaufstellung.']
+ ];
+ const content=$('controlsContent');content.replaceChildren();
+ entries.forEach(([key,value])=>{const p=el('p');const b=el('strong','',key);p.append(b,document.createTextNode(' — '+value));content.appendChild(p)});
+ $('controlsOv').style.display='flex';$('controlsClose').focus();
+}
+$('controlsBtn').onclick=openControls;
+$('controlsClose').onclick=()=>{$('controlsOv').style.display='none';$('controlsBtn').focus()};
+$('tutorialReplay').onclick=openTutorial;
+$('tourBack').onclick=()=>{if(tourStep>0){tourStep--;renderTour()}};
+$('tourNext').onclick=()=>{if(tourStep<tourSteps.length-1){tourStep++;renderTour()}else finishTutorial()};
+$('tourSkip').onclick=finishTutorial;
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('controlsOv').style.display==='flex')$('controlsClose').click();
+ else if(e.key==='Escape'&&$('tutorialOv').style.display==='flex'){e.preventDefault();finishTutorial()}
+});
 const DEV=(()=>{const u=navigator.userAgent,p=navigator.platform||'';if(/iPhone|iPod/.test(u))return 'iPhone';if(/iPad/.test(u)||(p=='MacIntel'&&navigator.maxTouchPoints>1))return 'iPad';if(/Android/.test(u))return 'Android';if(/CrOS/.test(u))return 'Chromebook';if(/Mac/.test(p))return 'Mac';if(/Win/.test(p))return 'PC';if(/Linux/.test(p))return 'Linux';return 'Gerät'})();
 const ME={id:'u'+Math.random().toString(36).slice(2,10),name:''};
 try{ME.id=localStorage.getItem('pg_uid')||ME.id;localStorage.setItem('pg_uid',ME.id);ME.name=localStorage.getItem('pg_name')||''}catch(e){}
 function setName(n){ME.name=String(n).replace(/[<>]/g,'').trim().slice(0,16);try{localStorage.setItem('pg_name',ME.name)}catch(e){}$('pav').textContent=(ME.name[0]||'?').toUpperCase();$('pnm').textContent=ME.name||'—';$('pdv').textContent=DEV}
 function askName(){$('unm').value=ME.name;$('userOv').style.display='flex';$('unm').focus()}
-$('uok').onclick=()=>{const v=$('unm').value.trim();if(v.length<2)return;setName(v);$('userOv').style.display='none'};
+$('uok').onclick=()=>{
+ const v=$('unm').value.trim();
+ if(v.length<2){$('nameError').textContent='Bitte mindestens 2 Zeichen eingeben.';$('unm').focus();return}
+ $('nameError').textContent='';
+ setName(v);$('userOv').style.display='none';
+ if(tutorialPending)openTutorial();
+};
+$('unm').oninput=()=>{$('nameError').textContent=''};
 $('unm').onkeydown=e=>{if(e.key=='Enter')$('uok').click()};
 $('profile').onclick=$('sbN').onclick=askName;
 $('sbS').onclick=()=>$('settingsBtn').click();
 $('sbF').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
-setName(ME.name);if(!ME.name)askName();
+setName(ME.name);if(!ME.name)askName();else if(tutorialPending)openTutorial();
 let online=false;
 $('mOff').onclick=()=>{online=false;$('mOff').className='on';$('mOn').className=''};
 $('mOn').onclick=()=>{online=true;$('mOn').className='on';$('mOff').className=''};
