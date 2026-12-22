@@ -208,7 +208,28 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 .lockring:before{width:2px;height:60px;margin:-30px 0 0 -1px}.lockring:after{width:60px;height:2px;margin:-1px 0 0 -30px}
 @keyframes lk{50%{transform:scale(.82);opacity:.7}}
 .fb.lock .bb{outline:2px solid #ffd23a}.fb.lock{filter:drop-shadow(0 0 5px #ffd23a)}
+
+/* ===== Ladebildschirm ===== */
+#loadOv{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 30%,#22313f,#080b0f 70%);transition:opacity .5s;padding:20px;text-align:center}
+#loadOv.hide{opacity:0;pointer-events:none}
+#loadOv h1{margin:0;font-size:clamp(28px,7vw,58px);letter-spacing:.28em;font-weight:900;background:linear-gradient(#fff,#ffb020 70%,#c46a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px #000)}
+.ldTank{width:min(260px,60vw);animation:ldBob .9s ease-in-out infinite}
+.ldTank .wh{transform-box:fill-box;transform-origin:center;animation:ldSpin 1s linear infinite}
+.ldTank .trk{animation:ldTrack .5s linear infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ldTrack{to{stroke-dashoffset:-16}}
+#ldBarW{width:min(460px,86vw);height:12px;border-radius:7px;background:#0008;border:1px solid #445;overflow:hidden}
+#ldBar{height:100%;width:0;background:repeating-linear-gradient(115deg,#ffb020 0 10px,#ff8a1a 10px 20px);background-size:28px 100%;animation:ldStripe .6s linear infinite;transition:width .25s}
+@keyframes ldStripe{to{background-position:28px 0}}
+#ldStep{font-size:16px;color:#ffd36b;min-height:24px;max-width:92vw;overflow-wrap:anywhere}
+#ldPct{font-size:13px;color:#9ab;letter-spacing:2px}
+#ldLog{font-size:12px;color:#8fa3b3;min-height:104px;width:min(560px,92vw);text-align:left;line-height:1.5}
+#ldLog .ok{color:#7df06a}#ldLog .warn{color:#ffb020}
 </style></head><body>
+<div id="loadOv" role="status" aria-live="polite"><h1>PANZERGEFECHT</h1>
+<svg class="ldTank" viewBox="0 0 200 90" aria-hidden="true"><rect x="32" y="40" width="136" height="22" rx="5" fill="#5f7a3a"/><rect x="68" y="24" width="64" height="18" rx="5" fill="#6d8a43"/><rect x="128" y="29" width="62" height="6" rx="3" fill="#3d4a2a"/><rect x="20" y="58" width="160" height="26" rx="13" fill="#20262c" stroke="#59646f" stroke-width="2"/><line class="trk" x1="34" y1="87" x2="166" y2="87" stroke="#ffb020" stroke-width="3" stroke-dasharray="8 8"/><g class="wh"><circle cx="44" cy="71" r="9" fill="#3a444d"/><path d="M44 62v18M35 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="80" cy="71" r="9" fill="#3a444d"/><path d="M80 62v18M71 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="120" cy="71" r="9" fill="#3a444d"/><path d="M120 62v18M111 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="156" cy="71" r="9" fill="#3a444d"/><path d="M156 62v18M147 71h18" stroke="#8fa3b3" stroke-width="2"/></g></svg>
+<div id="ldStep">Starte Spiel …</div><div id="ldBarW"><div id="ldBar"></div></div><div id="ldPct">0 %</div><div id="ldLog"></div></div>
 <canvas id="xh"></canvas><div id="scope"></div><div id="vig"></div><div id="fps"></div><div id="netStatus" role="status" aria-live="polite"></div>
 <div id="hud">
  <div id="top"><div id="sc"><b id="sB"></b><span id="tm"></span><b id="sR"></b></div><div id="tb"></div><div id="capb"><i id="cb1"></i><i id="cb2"></i></div><span id="capt"></span></div>
@@ -406,7 +427,6 @@ function initAudio(){AC=new(window.AudioContext||webkitAudioContext)();mg=AC.cre
  eng.connect(f);eng2.connect(f);f.connect(engG);engG.connect(mg);
  eng.start();eng2.start();
  eng.userData={eng2};
- loadSfx();
 }
 function tone(f0,f1,d,v,ty,delay=0){if(!AC)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d)}
 function nz(d,f0,f1,v,wet,delay=0){if(!AC)return;const t=AC.currentTime+delay,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);f.Q.value=1.5;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(mg);if(wet)g.connect(rev);s.start(t);s.stop(t+d)}
@@ -1779,7 +1799,7 @@ $('unm').onkeydown=e=>{if(e.key=='Enter')$('uok').click()};
 $('profile').onclick=$('sbN').onclick=askName;
 $('sbS').onclick=()=>$('settingsBtn').click();
 $('sbF').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
-setName(ME.name);if(!ME.name)askName();else if(tutorialPending)openTutorial();
+setName(ME.name);
 let online=false;
 $('mOff').onclick=()=>{online=false;$('mOff').className='on';$('mOn').className=''};
 $('mOn').onclick=()=>{online=true;$('mOn').className='on';$('mOff').className=''};
@@ -1935,7 +1955,7 @@ $('mmX').onclick=mmEnd;
 $('mmBots').onclick=()=>{mmEnd();startBattle(mkRoster([{id:ME.id,name:ME.name,dev:DEV,type:sel}],[5,10,20][$('szS').value|0],(Math.random()*1e9)|0))};
 $('go').onclick=async()=>{
  if(!ME.name){askName();return}
- if(!AC)initAudio();goFS();
+ if(!AC){initAudio();loadSfx()}if(AC&&AC.state==='suspended')AC.resume();goFS();
  if(online){await mmStart();return}
  if(!isT)rd.domElement.requestPointerLock();
  startBattle(mkRoster([{id:ME.id,name:ME.name,dev:DEV,type:sel}],[5,10,20][$('szS').value|0],(Math.random()*1e9)|0));
@@ -1965,5 +1985,71 @@ requestAnimationFrame(loop);
  els.forEach(e=>{e.addEventListener('input',save);e.addEventListener('change',save)});
  $('cards').addEventListener('click',()=>setTimeout(save,0));
  addEventListener('pagehide',save);addEventListener('beforeunload',save);
+})();
+
+/* ========== LADEBILDSCHIRM: Assets -> Audio (5 s Zeitlimit je Datei) -> Server -> erst dann Name ========== */
+(function(){
+ const g=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+ const withTimeout=(pr,ms,msg)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error(msg||'timeout')),ms);pr.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+ let n=0,total=1;
+ const step=t=>{g('ldStep').textContent=t},
+  done=()=>{n++;const p=Math.min(100,Math.round(n/total*100));g('ldBar').style.width=p+'%';g('ldPct').textContent=p+' %'},
+  log=(t,c)=>{const d=document.createElement('div');d.className=c||'';d.textContent=t;const L=g('ldLog');L.appendChild(d);while(L.children.length>6)L.firstChild.remove()};
+ ['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(AC&&AC.state==='suspended')AC.resume()},{passive:true}));
+ async function loadAudioFile(f){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),5000);
+  try{
+   const r=await fetch(SFX_DIR+f,{signal:ctl.signal});
+   if(!r.ok)throw new Error('404');
+   const b=await r.arrayBuffer();
+   SMP[f]=await withTimeout(new Promise((ok,no)=>{const pr=AC.decodeAudioData(b,ok,no);pr&&pr.then&&pr.then(ok,no)}),5000,'decode-timeout');
+   return 'ok';
+  }catch(e){
+   if(e&&e.name==='AbortError'||e&&e.message==='decode-timeout')return 'timeout';
+   if(e&&e.message==='404')return 'missing';
+   smpHtml=1;return 'error';
+  }finally{clearTimeout(to)}
+ }
+ async function boot(){
+  const files=[...new Set(Object.values(SFX).flat())],types=Object.keys(SPEC);
+  total=1+1+types.length+1+1+files.length+1;
+  try{
+   step('Lade Assets: 3D-Engine …');await frame();log('✓ 3D-Engine bereit','ok');done();
+   step('Lade Assets: Karte & Texturen …');await frame();log('✓ Karte „'+MAPS[mapId].n+'“ und Texturen','ok');done();
+   for(let i=0;i<types.length;i++){
+    step('Lade Assets: Panzermodell '+(i+1)+' von '+types.length+' – '+SPEC[types[i]].n+' …');
+    try{const tk=buildTank(0,types[i]);S.remove(tk.mesh)}catch(e){}
+    await frame();done();
+   }
+   log('✓ '+types.length+' Panzermodelle','ok');
+   step('Lade Assets: Shader kompilieren …');await frame();try{rd.compile(S,cam)}catch(e){}await frame();done();
+   step('Initialisiere Audio-Engine …');await frame();
+   if(!AC){try{initAudio()}catch(e){log('⚠ Audio nicht verfügbar: '+(e&&e.message||e),'warn')}}
+   done();
+   if(AC){
+    let i=0,ok=0,miss=0,to=0,er=0;const active=new Set();
+    const worker=async()=>{
+     while(i<files.length){
+      const f=files[i++];active.add(f);step('Lade Audio: '+[...active].join(' · '));
+      const r=await loadAudioFile(f);active.delete(f);done();
+      if(r==='ok')ok++;else if(r==='missing')miss++;else if(r==='timeout'){to++;log('⚠ Audio „'+f+'“: Zeitüberschreitung (5 s) – übersprungen','warn')}else er++;
+      if(active.size)step('Lade Audio: '+[...active].join(' · '));
+     }
+    };
+    await Promise.all([worker(),worker(),worker()]);
+    if(ok===0&&miss===files.length)log('ℹ Keine Audio-Dateien im Ordner „'+SFX_DIR+'“ gefunden – es werden synthetische Sounds verwendet','warn');
+    else log('✓ Audio: '+ok+' von '+files.length+' Dateien geladen'+(miss?', '+miss+' fehlen':'')+(to?', '+to+' Zeitüberschreitung(en)':'')+(er?', '+er+' Fehler':''),ok?'ok':'warn');
+   }else{n+=files.length}
+   step('Verbinde Server …');await frame();
+   try{await withTimeout(netInit(),9000,'Zeitüberschreitung (9 s)');log('✓ Server verbunden – Online-Modus verfügbar','ok')}
+   catch(e){DB=null;log('⚠ Server nicht erreichbar – Online-Modus nicht verfügbar ('+(e&&e.message||e)+')','warn')}
+   done();
+  }catch(e){log('⚠ Ladefehler: '+(e&&e.message||e),'warn')}
+  step('Fertig!');g('ldBar').style.width='100%';g('ldPct').textContent='100 %';
+  await sleep(500);
+  g('loadOv').classList.add('hide');setTimeout(()=>g('loadOv').remove(),700);
+  if(!ME.name)askName();else if(tutorialPending)openTutorial();
+ }
+ boot();
 })();
 </script></body></html>
