@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>3D</title>
+<html lang="de"><head><meta charset="utf-8"><title>Panzergefecht</title>
 <meta name="claude:search" content="Ein 3D-Panzershooter im Browser im Stil von World of Tanks Blitz mit elf Panzerklassen, fünf Karten, 5-, 10- und 20-gegen-20-Gefechten, Online-Matchmaking mit echten Spielern, Artillerie-Satellitenmodus, Ketten- und Rammschaden. Alles wird prozedural erzeugt, inklusive Sound.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
@@ -202,6 +202,12 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
  #top{transform:translateX(-50%) scale(.82)}
  #bL{right:calc(164px + env(safe-area-inset-right))}
 }
+
+.lockring{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid #ffd23a;border-radius:50%;box-shadow:0 0 10px #ffd23a,inset 0 0 8px #ffd23a88;pointer-events:none;animation:lk 1s ease-in-out infinite}
+.lockring:before,.lockring:after{content:'';position:absolute;background:#ffd23a;left:50%;top:50%}
+.lockring:before{width:2px;height:60px;margin:-30px 0 0 -1px}.lockring:after{width:60px;height:2px;margin:-1px 0 0 -30px}
+@keyframes lk{50%{transform:scale(.82);opacity:.7}}
+.fb.lock .bb{outline:2px solid #ffd23a}.fb.lock{filter:drop-shadow(0 0 5px #ffd23a)}
 </style></head><body>
 <canvas id="xh"></canvas><div id="scope"></div><div id="vig"></div><div id="fps"></div><div id="netStatus" role="status" aria-live="polite"></div>
 <div id="hud">
@@ -288,7 +294,7 @@ spg:{n:'Artillerie',info:'Satelliten-Zielmodus, HE-Fokus',hp:1800,v:6,acc:3,turn
 sturm:{n:'Sturmpanzer',info:'Mittlere Panzerung, viel HE',hp:2600,v:9,acc:6,turn:1.3,trot:1,rel:7,dmg:280,heDmg:620,pen:190,hePen:55,ar:[140,80,45],sc:1.1,cal:122,turretMax:Math.PI,shellSpeed:135,heSpeed:.65,heSplash:7.0,reload:7},
 flak:{n:'Flakpanzer',info:'Sehr schnelle Schüsse',hp:1900,v:13,acc:10,turn:2,trot:1.5,rel:2.5,dmg:90,heDmg:190,pen:100,hePen:18,ar:[45,25,18],sc:.9,cal:37,turretMax:Math.PI,shellSpeed:180,heSpeed:.8,heSplash:2.5,reload:2.5},
 auto:{n:'Orkan O-5',info:'Autolader: 3 Schuss im Takt',hp:2300,v:11,acc:7,turn:1.5,trot:1.1,rel:12,reload:19,rel2:19,mag:3,gap:1.25,dmg:350,heDmg:700,pen:170,hePen:35,ar:[75,48,30],sc:1,cal:100,turretMax:Math.PI,shellSpeed:150,heSpeed:.7,heSplash:4.5},
-mg:{n:'Hornisse MG-10',info:'Dauerfeuer: 10 Schuss pro Sekunde',hp:2000,v:15,acc:11,turn:2,trot:2.4,rel:.1,reload:.1,mg:1,ammo:[1500,0],dmg:10,heDmg:15,pen:150,hePen:20,ar:[45,28,18],sc:.9,cal:20,turretMax:Math.PI,shellSpeed:260,heSpeed:.9,heSplash:1},
+mg:{n:'Hornisse MG-10',info:'Dauerfeuer: 10 Schuss/s, 100er Magazin',hp:2000,v:15,acc:11,turn:2,trot:2.4,rel:10,reload:10,rel2:10,mag:100,gap:.1,mg:1,ammo:[1500,0],dmg:25,heDmg:35,pen:150,hePen:20,ar:[45,28,18],sc:.9,cal:20,turretMax:Math.PI,shellSpeed:260,heSpeed:.9,heSplash:1},
 proto:{n:'Prototyp',info:'Experimentell, starke Werte',hp:2400,v:11,acc:7,turn:1.5,trot:1,rel:6,dmg:240,heDmg:500,pen:215,hePen:50,ar:[130,75,40],sc:1,cal:110,turretMax:Math.PI,shellSpeed:145,heSpeed:.7,heSplash:6.0,reload:6}};
 const NM={light:'Wiesel L-35',medium:'Panther M-50',heavy:'Koloss H-90',td:'Jäger J-75',scout:'Fuchs S-20',spg:'Donner A-155',sturm:'Bär P-122',flak:'Falke F-37',proto:'Phantom X',auto:'Orkan O-5',mg:'Hornisse MG-10'};
 const obs=[];let ring,NT=5,mapId=0,ramF=0,fastMode=0,partMax=500;
@@ -307,6 +313,9 @@ let NET={active:false},fireSeq=0,repairSeq=0,reloadSeq=0;
 const keys={},joy={x:0,y:0},hits=[],parts=[],nums=[];
 let jid=null,jo=[0,0],aid=null,ap=[0,0];
 let gsx=0,gsy=0,grr=20,gon=0,penTxt='';
+/* Granaten: 50 % schneller als zuvor (1,5 × 1,5) und flachere Flugbahn (weniger Schwerkraft) */
+const SHELL_K=2.25,GR=7;
+let autoT=null,aimHi=null,lockEl=null;const flyers=[];
 let fpsT=0,fpsN=0,fpsV=0,last=0;
 let AC=null,mg=null,rev=null,nb=null,eng=null,engG=null;
 const ct=e=>[...e.changedTouches].map(t=>rot?{identifier:t.identifier,clientX:t.clientY,clientY:CW()-t.clientX}:t);
@@ -616,6 +625,77 @@ function penCalc(t,hit,d,ap,sp){
 function burst(p,ty,n,sp){if(parts.length>partMax)return;for(let i=0;i<n;i++){const m=new THREE.Mesh(pg,pmat[ty]);m.position.copy(p);S.add(m);parts.push({m,v:new V3((R()-.5)*sp,R()*sp*.8+(ty==1?1.5:0),(R()-.5)*sp),l:0,L:ty==1?1.6:ty==0?.5:.9,g:ty==1||ty==2?-1:9,ty})}}
 function num(t,p,c){const e=document.createElement('div');e.className='dn';e.textContent=t;e.style.color=c;$('nums').appendChild(e);nums.push({e,p:p.clone(),l:0})}
 
+/* ========== AUTO-AIM (Rechtsklick) ========== */
+const autoPoint=t=>new V3(t.pos.x,t.pos.y+1.2*(t.s.sc||1),t.pos.z);
+function toggleAuto(){
+ if(!P||P.dead)return;
+ const at=P.pos.clone();at.y+=5;
+ if(autoT){autoT=null;num('Auto-Aim aus',at,'#bbb');return}
+ const h=aimHi;
+ if(h&&h.t&&!h.t.dead&&h.t.team!==P.team){autoT=h.t;num('Auto-Aim: '+(h.t.pname||NM[h.t.type]),at,'#ffd23a');snd('click',.6)}
+ else num('Fadenkreuz auf einen Gegner richten',at,'#bbb');
+}
+
+/* ========== WRACKS: Feuer & wegfliegende Türme ========== */
+function strHash(str){let x=2166136261;for(let i=0;i<str.length;i++)x=Math.imul(x^str.charCodeAt(i),16777619);return(x>>>0)/4294967296}
+function deathVis(t){
+ const c=t.pos.clone();c.y+=1.5;burst(c,2,45,12);burst(c,1,20,5);burst(c,0,14,10);snd('boom',vd(t.pos));
+ t.fireT=0;
+ const r=NET.active?strHash((NET.room||'')+t.uid):R();
+ if(r<.4)blowTurret(t);
+}
+function blowTurret(t){
+ if(!t.tg||t.tgOff)return;t.tgOff=1;
+ t.mesh.updateMatrixWorld(true);
+ const wp=new V3(),wq=new THREE.Quaternion(),ws=new V3();
+ t.tg.getWorldPosition(wp);t.tg.getWorldQuaternion(wq);t.tg.getWorldScale(ws);
+ t.mesh.remove(t.tg);S.add(t.tg);
+ t.tg.position.copy(wp);t.tg.quaternion.copy(wq);t.tg.scale.copy(ws);
+ flyers.push({o:t.tg,v:new V3((R()-.5)*8,14+R()*9,(R()-.5)*8),w:new V3((R()-.5)*5,(R()-.5)*4,(R()-.5)*5),landed:0,t,n:0});
+ burst(wp,2,30,12);burst(wp,1,12,6);
+}
+function updWrecks(dt){
+ /* fliegende Türme */
+ for(const f of flyers){
+  const o=f.o;
+  if(!f.landed){
+   f.v.y-=9.8*dt;o.position.addScaledVector(f.v,dt);
+   o.rotateX(f.w.x*dt);o.rotateY(f.w.y*dt);o.rotateZ(f.w.z*dt);
+   if(R()<dt*30)burst(o.position,1,1,1.5);
+   const gy=H(o.position.x,o.position.z)+.9;
+   if(f.v.y<=0&&o.position.y<gy){
+    o.position.y=gy;
+    if(f.v.y<-4&&f.n<3){burst(o.position,3,14,7);burst(o.position,1,5,3);snd('hit',vd(o.position)*.9);f.v.y*=-.3;f.v.x*=.55;f.v.z*=.55;f.w.multiplyScalar(.45);f.n++}
+    else f.landed=1;
+   }
+  }
+ }
+ /* Feuer & Rauch auf zerstörten Panzern: erst Flammen, danach nur noch Qualm */
+ for(const t of tanks){
+  if(!t.dead||t.fireT==null)continue;
+  t.fireT+=dt;
+  const d=cam.position.distanceTo(t.pos);
+  if(d>300||parts.length>partMax*.7)continue;
+  const near=d<130?1:.5,fl=t.fireT<26?1:0,sm=t.fireT<75;
+  t._fa=(t._fa||0)+dt;
+  if(t._fa<.09)continue;t._fa=0;
+  const f=new V3(-Math.sin(t.yaw),0,-Math.cos(t.yaw)),sc=t.s.sc||1;
+  const base=new V3(t.pos.x-f.x*1.3*sc,t.pos.y+1.5*sc,t.pos.z-f.z*1.3*sc);
+  if(fl){
+   if(R()<near){burst(base,2,1,2.6);burst(base,2,1,2.6)}
+   if(R()<.5*near){const q=base.clone();q.x+=(R()-.5)*1.4;q.z+=(R()-.5)*1.4;burst(q,2,1,2)}
+   if(!t.tgOff&&R()<near){const q=new V3(t.pos.x,t.pos.y+2.3*sc,t.pos.z);burst(q,2,1,2)}
+   if(R()<.4*near)burst(base,0,1,6)
+  }
+  if(sm&&R()<(fl?.7:.35)*near){const q=base.clone();q.y+=.6;burst(q,1,1,1.4)}
+ }
+ /* gelandete Türme qualmen ebenfalls */
+ for(const f of flyers){
+  if(!f.landed||f.t.fireT==null||f.t.fireT>60||parts.length>partMax*.7)continue;
+  if(cam.position.distanceTo(f.o.position)<250&&R()<dt*5)burst(f.o.position,1,1,1.2);
+ }
+}
+
 /* ========== KAMPF ========== */
 function rollDamage(base){return Math.round(base*(0.75+Math.random()*0.5))}
 function fire(t,sp,ap,aim,visualOnly=false){
@@ -626,11 +706,11 @@ function fire(t,sp,ap,aim,visualOnly=false){
  let target;
  if(aim){target=aim.clone()}
  else{target=t.gg.localToWorld(new V3(0,0,-5.7))}
- const speed=(ap?t.s.shellSpeed*t.s.heSpeed:t.s.shellSpeed)*1.5;
+ const speed=(ap?t.s.shellSpeed*t.s.heSpeed:t.s.shellSpeed)*SHELL_K;
  const flat=target.clone().sub(muzzle);
  const horiz=Math.hypot(flat.x,flat.z);
  const tFlight=horiz/speed;
- const drop=.5*9.8*tFlight*tFlight;
+ const drop=.5*GR*tFlight*tFlight;
  const aimAdj=target.clone();aimAdj.y+=drop;
  let d=aimAdj.sub(muzzle).normalize();
  const a=R()*6.28,r=Math.sqrt(R())*sp;
@@ -644,7 +724,10 @@ function fire(t,sp,ap,aim,visualOnly=false){
  t.rc=t===P&&(!rec||!rec.checked)?0:.07;
  if(t.s.mag){
   t.mag--;
-  if(t.mag>0){t.rel=t.relMax=t.s.gap;setTimeout(()=>{if(!(SMP['reload.mp3']||smpHtml))snd('clack',vd(t.pos))},420)}
+  if(t.mag>0){
+    if(t.s.mg){t.relMax=t.s.gap*(t.ai?1.25:1);t.rel=Math.max(-.034,t.rel)+t.relMax}
+    else{t.rel=t.relMax=t.s.gap;setTimeout(()=>{if(!(SMP['reload.mp3']||smpHtml))snd('clack',vd(t.pos))},420)}
+   }
   else{t.rel=t.relMax=(t.relN++?(t.s.rel2||t.s.reload):t.s.reload)*(t.ai?1.25:1)}
  }else if(t.s.mg){t.relMax=t.s.reload*(t.ai?1.25:1);t.rel=Math.max(-.034,t.rel)+t.relMax}
  else t.rel=t.relMax=t.s.reload*(t.ai?1.25:1);
@@ -672,7 +755,7 @@ function hurt(t,a,by,pos,ricochet){
  if(by===P){stats.dmg+=a;if(ramF)stats.ram+=a}
  if(t.hp<=0){
   t.dead=1;t.hp=0;t.v=0;t.mats.forEach(m=>m.color.set(0x222222));
-  const c=t.pos.clone();c.y+=1.5;burst(c,2,30,9);burst(c,1,20,5);snd('boom',vd(t.pos));
+  deathVis(t);
   if(by&&by!==t)by.sK=(by.sK||0)+1;
    if(by===P){stats.kills++;speak('Feindpanzer zerstört!',1)}
   else if(t===P)speak('Wir wurden zerstört!',1)
@@ -738,8 +821,9 @@ function resolve(q,t,hit){
 function updProj(dt){
  for(let i=projs.length-1;i>=0;i--){
   const q=projs[i];let done=0;q.life+=dt;
-  for(let k=0;k<8&&!done;k++){
-   const h=dt/8;q.p.addScaledVector(q.v,h);q.v.y-=9.8*h;
+  const nS=Math.max(4,Math.min(24,Math.ceil(q.v.length()*dt/1.8)));
+  for(let k=0;k<nS&&!done;k++){
+   const h=dt/nS;q.p.addScaledVector(q.v,h);q.v.y-=GR*h;
    if(q.visualOnly){
      for(const t of tanks){if(t===q.sh||t.dead||t.team===q.sh.team)continue;if(hitTank(t,q.p)){burst(q.p,0,8,6);snd('ping',vd(q.p)*.6);done=1;break}}
      if(!done&&q.p.y<H(q.p.x,q.p.z)){burst(q.p,3,5,4);done=1}
@@ -972,16 +1056,16 @@ mmBuild();
 const BMAX=.06;
 /* Ballistik: Abschusswinkel für Zielpunkt (x = Entfernung, y = Höhenunterschied, v = Geschwindigkeit) */
 function ballAngle(x,y,v){
- const g=9.8;if(x<3)return Math.atan2(y,Math.max(x,.01));
+ const g=GR;if(x<3)return Math.atan2(y,Math.max(x,.01));
  const d=v*v*v*v-g*(g*x*x+2*y*v*v);
  return d<0?PI/4:Math.atan2(v*v-Math.sqrt(d),g*x);
 }
-const shellV=()=>(am&&!P.s.mg?P.s.shellSpeed*P.s.heSpeed:P.s.shellSpeed)*1.5;
+const shellV=()=>(am&&!P.s.mg?P.s.shellSpeed*P.s.heSpeed:P.s.shellSpeed)*SHELL_K;
 /* Zielpunkt in Kamerarichtung -> Turm- und Rohrwinkel eines beliebigen Panzers (lokal oder Online-Mitspieler) */
 function aimSolve(t,tp,dt,ammo){
  const o=new V3(t.pos.x,t.pos.y+2.1,t.pos.z),dv=tp.clone().sub(o);
  t.mesh.updateMatrixWorld(true);
- const mz=t.gg.localToWorld(new V3(0,0,-3.7)),dm=tp.clone().sub(mz),v=(ammo&&!t.s.mg?t.s.shellSpeed*t.s.heSpeed:t.s.shellSpeed)*1.5;
+ const mz=t.gg.localToWorld(new V3(0,0,-3.7)),dm=tp.clone().sub(mz),v=(ammo&&!t.s.mg?t.s.shellSpeed*t.s.heSpeed:t.s.shellSpeed)*SHELL_K;
  const wp=ballAngle(Math.hypot(dm.x,dm.z),dm.y,v)-t.mesh.rotation.x*Math.cos(t.ty-t.yaw);
  return aimT(t,Math.atan2(-dv.x,-dv.z),wp,dt);
 }
@@ -991,7 +1075,7 @@ function gunRay(){
  const m=P.gg.localToWorld(new V3(0,0,-3.7)),e=P.gg.localToWorld(new V3(0,0,-5.7));
  const v0=shellV(),vel=e.sub(m).normalize().multiplyScalar(v0),p=m.clone(),h=2/v0;
  for(let i=0;i<900;i++){
-  p.addScaledVector(vel,h);vel.y-=9.8*h;
+  p.addScaledVector(vel,h);vel.y-=GR*h;
   if(p.y<H(p.x,p.z))return p;
   if(p.y<20)for(const o of obs)if(p.y<o.h&&Math.hypot(p.x-o.x,p.z-o.z)<o.r)return p;
   for(const t of tanks)if(t!==P&&t.team!==P.team&&hitTank(t,p))return p;
@@ -1052,9 +1136,13 @@ function updBars(dt){
     }
    }
   }
-  f.style.display=show?'block':'none';
+  f.style.display=show?'block':'none';f.classList.toggle('lock',t===autoT);
   const pc=t.hp/t.s.hp*100+'%';t.f1.style.width=pc;t.f2.style.width=pc;t.ft.textContent=Math.ceil(t.hp)+'/'+t.s.hp;
  }
+ if(!lockEl){lockEl=document.createElement('div');lockEl.className='lockring';$('bars').appendChild(lockEl)}
+ let ls=0;
+ if(autoT&&!autoT.dead&&P&&!P.dead){const v=autoPoint(autoT).project(cam);if(v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1){ls=1;lockEl.style.left=(v.x+1)/2*innerWidth+'px';lockEl.style.top=(1-v.y)/2*innerHeight+'px'}}
+ lockEl.style.display=ls?'block':'none';
 }
 function hitInd(by,a,ricochet){
  const e=document.createElement('div');e.className='hi';
@@ -1090,7 +1178,7 @@ function netApplyWorld(dt){
    dmgTag(t,Math.round(dh),null,false);
    if(t===P){vig=1;shake=1;if(isT&&navigator.vibrate)navigator.vibrate(Math.min(120,30+dh/10))}
   }
-  if(s.dead&&!t.dead){const c=t.pos.clone();c.y+=1.5;burst(c,2,30,9);burst(c,1,20,5);snd('boom',vd(t.pos));if(t===P)speak('Wir wurden zerstört!',1)}
+  if(s.dead&&!t.dead){deathVis(t);if(t===P)speak('Wir wurden zerstört!',1)}
    if(t===P&&!t.dead&&!s.dead){
     /* eigener Panzer: wird lokal gefahren (kein Lag) und nur sanft zur Spielleitung korrigiert */
     const ex=s.x-t.pos.x,ez=s.z-t.pos.z,err=Math.hypot(ex,ez);
@@ -1110,7 +1198,7 @@ function netApplyWorld(dt){
   t.mats[0].color.set(t.dead?0x222222:t.netBaseColor);
   const f=new V3(-Math.sin(t.yaw),0,-Math.cos(t.yaw)),hf=H(t.pos.x+f.x*2.6,t.pos.z+f.z*2.6),hb=H(t.pos.x-f.x*2.6,t.pos.z-f.z*2.6);
   t.mesh.rotation.set(Math.atan2(hf-hb,5.2),t.yaw,0);
-  t.tg.rotation.y=t.ty-t.yaw;t.gg.rotation.x=t.tp;
+if(!t.tgOff){t.tg.rotation.y=t.ty-t.yaw;t.gg.rotation.x=t.tp}
   t.trkMatL.color.set(t.trackBroken?0xff2222:0x222222);t.trkMatR.color.set(t.trackBroken?0xff2222:0x222222);
   if(t.netSeenShotSeq==null)t.netSeenShotSeq=s.shotSeq||0;
   else if((s.shotSeq||0)>t.netSeenShotSeq){
@@ -1207,7 +1295,7 @@ if(!P.dead){
   else if(t.ai)aiStep(t,dt);
   t.rmc=Math.max(0,(t.rmc||0)-dt);
   const r0=t.rel;t.rel=Math.max(t.s.mg?-.034:0,t.rel-dt);
-  if(t.s.mag&&t.rel==0&&t.mag<=0){t.mag=t.s.mag;snd('lock',vd(t.pos))}
+  if(t.s.mag&&t.rel<=0&&t.mag<=0){t.mag=t.s.mag;snd('lock',vd(t.pos))}
   if(t===P&&r0>0&&t.rel==0)snd('click',.7);
  }
  trackT-=dt;
@@ -1236,8 +1324,9 @@ if(!P.dead){
   tp=new V3(spgAim.x,H(spgAim.x,spgAim.z),spgAim.z);
   hi=null;D=new V3(0,-1,0);
  }else{
-  const r=rayToWorld();tp=r.tp;hi=r.hi;D=r.D;
-  if(netClient)NET.aim=tp;
+const r=rayToWorld();tp=r.tp;hi=r.hi;D=r.D;aimHi=hi;
+   if(autoT){if(autoT.dead||P.dead||autoT.team===P.team)autoT=null;else tp=autoPoint(autoT)}
+   if(netClient)NET.aim=tp;
   if(hi&&hi.t!==P&&$('rimT')&&$('rimT').checked)hi.t.rimOn=.35;
  }
  const armOn=$('armT')&&$('armT').checked;let col='#fff';penTxt='';
@@ -1288,7 +1377,7 @@ if(!P.dead){
  bloom=Math.min(bloom,BMAX);
  updProj(dt);
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.l+=dt;p.m.position.addScaledVector(p.v,dt);p.v.y-=p.g*dt;p.m.scale.setScalar(Math.max(.01,(1-p.l/p.L)*(p.ty==1?2.5:1)));if(p.l>p.L){S.remove(p.m);parts.splice(i,1)}}
- for(const t of tanks)if(t.dead&&R()<dt*8){const c=t.pos.clone();c.y+=1.8;burst(c,1,1,1)}
+ updWrecks(dt);
  for(let i=nums.length-1;i>=0;i--){const n=nums[i];n.l+=dt;const v=n.p.clone();v.y+=n.l*1.5;v.project(cam);if(v.z<1){n.e.style.left=(v.x+1)/2*innerWidth+'px';n.e.style.top=(1-v.y)/2*innerHeight+'px';n.e.style.opacity=1-n.l/1.3}else n.e.style.opacity=0;if(n.l>1.3){n.e.remove();nums.splice(i,1)}}
  let nB=0,nR=0;for(const t of tanks)if(!t.dead&&Math.hypot(t.pos.x,t.pos.z)<22)t.team?nR++:nB++;
  if(!netClient){
@@ -1359,7 +1448,7 @@ const mx={v:20,hp:3000,ar:260,dmg:1300,rel:5};
 for(const k in SPEC){
  const s=SPEC[k],d=document.createElement('div'),r=(l,p)=>`<div class="row">${l}<div class="bar"><i style="width:${clamp(p,0,1)*100}%"></i></div></div>`;
  d.className='card';d.dataset.k=k;
- d.innerHTML=`<h3>${s.n} <span class="tank-sym">${symSVG(k)}</span></h3><p>${s.info}</p>`+r('Tempo',s.v/mx.v)+r('HP',s.hp/mx.hp)+r('Panzerung',s.ar[0]/mx.ar)+r('AP-Schaden',s.dmg/mx.dmg)+r(s.hesh?'HESH-Schaden':'HE-Schaden',s.heDmg/mx.dmg)+r('AP-Durchschlag',s.pen/250)+`<div class="row" style="margin-top:3px;color:#9ab">${s.cal}mm · Turm ±${Math.round(s.turretMax/PI*180)}° · ${s.mg?'10 Schuss/s':s.mag?s.mag+' Schuss · '+s.reload+'s':s.reload+'s'}</div>`;
+ d.innerHTML=`<h3>${s.n} <span class="tank-sym">${symSVG(k)}</span></h3><p>${s.info}</p>`+r('Tempo',s.v/mx.v)+r('HP',s.hp/mx.hp)+r('Panzerung',s.ar[0]/mx.ar)+r('AP-Schaden',s.dmg/mx.dmg)+r(s.hesh?'HESH-Schaden':'HE-Schaden',s.heDmg/mx.dmg)+r('AP-Durchschlag',s.pen/250)+`<div class="row" style="margin-top:3px;color:#9ab">${s.cal}mm · Turm ±${Math.round(s.turretMax/PI*180)}° · ${s.mg?'10 Schuss/s · 100er Mag.':s.mag?s.mag+' Schuss · '+s.reload+'s':s.reload+'s'}</div>`;
  d.onclick=()=>pick(k);$('cards').appendChild(d);
 }
 function pick(k){
@@ -1552,7 +1641,7 @@ onmousedown=e=>{
   if(e.button==0)setFiring(1);
   return;
  }
- if(e.button==0)setFiring(1);if(e.button==2)sn=!sn;
+ if(e.button==0)setFiring(1);if(e.button==2)toggleAuto();
 };
 onmouseup=e=>{if(e.button==0)setFiring(0)};
 onwheel=e=>{
@@ -1568,6 +1657,7 @@ $('msg').onclick=()=>rd.domElement.requestPointerLock();
 /* ========== START ========== */
 $('go').textContent='GEFECHT!';
 function startBattle(R2){
+ autoT=null;aimHi=null;flyers.length=0;
  if(pv)S.remove(pv.mesh);NT=R2.n;mt=660+(NT-5)*12;tanks=[];window._R2=R2;
  for(let tm=0;tm<2;tm++)for(let i=0;i<NT;i++){
   const it=R2.teams[tm][i],t=buildTank(tm,it.id==ME.id?sel:it.type),row=(i/10)|0,cnt=Math.min(10,NT-row*10);t.uid=it.id;t.pname=it.name;t.bot=it.bot;t.dev=it.dev;t.ai=!!it.bot;t.ammo=(t.s.ammo||[40,16]).slice();t.netShotSeq=0;t.netSeenShotSeq=null;it.t=t;
