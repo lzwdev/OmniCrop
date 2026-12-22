@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Panzergefecht</title>
+<html lang="de"><head><meta charset="utf-8"><title>HTML</title>
 <meta name="claude:search" content="Ein 3D-Panzershooter im Browser im Stil von World of Tanks Blitz mit elf Panzerklassen, fünf Karten, 5-, 10- und 20-gegen-20-Gefechten, Online-Matchmaking mit echten Spielern, Artillerie-Satellitenmodus, Ketten- und Rammschaden. Alles wird prozedural erzeugt, inklusive Sound.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
@@ -113,6 +113,43 @@ button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 26px #ff9a
 .help{background:#0007;padding:8px 16px;border-radius:12px;backdrop-filter:blur(4px)}
 #nameError{min-height:18px;margin:-6px 0 0;color:#ff7777;font-size:12px;font-weight:700}
 #garage h1:after{content:'';display:block;width:70%;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#ffb020,transparent)}
+/* Angular military HUD */
+:root{--ui-amber:#ffb52e;--ui-edge:#526273;--ui-panel:#0a1119ef;--ui-cyan:#74c9e8}
+button,#settingsBtn,.card,#settingsPanel,.ov input,.infoOv button,#tourTip{border-radius:2px!important}
+button{position:relative;border:1px solid #ffe08a!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));background:linear-gradient(180deg,#ffca4b,#df790b)!important;color:#15100a!important;box-shadow:0 3px 0 #773909,0 0 16px #ff9a1040!important;font-weight:900;text-shadow:0 1px #fff5}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)!important}
+button:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #773909!important}
+button:focus-visible,#settingsBtn:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#garage{background:radial-gradient(ellipse at 50% 112%,#ffb0202b,#0000 52%),linear-gradient(180deg,#07101af5 0,#0a1118a8 42%,#05080df5 100%)}
+#garage:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#7ba0b414 4px,#7ba0b414 5px)}
+#garage h1{font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:.18em;text-shadow:0 2px 0 #26313b,0 0 18px #ff9a1066}
+#garage h1:after{height:3px;background:linear-gradient(90deg,transparent,#e9f4ff,#ffb52e,transparent)}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#172431f5,#080e15f5)!important;border:1px solid #405265!important;border-top:3px solid #405265!important;box-shadow:inset 0 0 0 1px #ffffff08,0 5px 16px #000b!important;backdrop-filter:none!important}
+.card:before{content:'';position:absolute;left:0;top:0;width:38px;height:2px;background:#95aabc;opacity:.75}
+.card:hover{transform:translateY(-3px)!important;border-color:#94a9bb!important}
+.card.on{border-color:var(--ui-amber)!important;border-top-color:var(--ui-amber)!important;background:linear-gradient(145deg,#302516,#0c131b)!important;box-shadow:inset 3px 0 var(--ui-amber),0 0 0 1px #ffb52e55,0 8px 20px #000c!important}
+.card h3{font-family:'Arial Narrow',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#eef6fb}
+.card p{color:#aab9c5}
+.bar{height:5px;border-radius:0!important;background:#020609;border:1px solid #344250}
+.bar i{border-radius:0!important;background:linear-gradient(90deg,#d87912,#ffd15a);box-shadow:none}
+#go{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(20px,2.4vw,30px)!important;letter-spacing:.12em!important}
+#controlsBtn{background:linear-gradient(#263849,#101820)!important;color:#e3edf5!important;border-color:#647b8e!important;box-shadow:0 3px 0 #03070a!important;text-shadow:none}
+#settingsBtn{border:1px solid #566a7b;border-radius:2px!important;background:linear-gradient(180deg,#202f3c,#0b1219)!important;color:#e8f1f7;box-shadow:0 3px 0 #030609!important;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+#settingsPanel{border-left:3px solid var(--ui-amber);background:linear-gradient(160deg,#111d28f5,#070b10f5);backdrop-filter:blur(8px)}
+.setRow{border-bottom:1px solid #344453}
+.setRow .swt{border-radius:2px;background:#394653}
+.setRow .swt:after{border-radius:1px;background:#dce7ef}
+.setRow input:checked+.swt{background:#b56b13}
+#top,#bot{filter:drop-shadow(0 3px 7px #000c)}
+#sc b,#tm,#hpw,#rlw,#capb,#mm{border-radius:0!important}
+#hpw,#rlw{border:1px solid #697b89;backdrop-filter:none}
+#hpf{background:linear-gradient(90deg,#b97813,#ffd254)}
+.fb .bb{border-radius:0!important;border-color:#8b9aa5}
+#settingsClose{clip-path:none!important;border:0!important;background:transparent!important;color:#9eb0bd!important;box-shadow:none!important;text-shadow:none!important}
+.tb{border-radius:2px!important;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));backdrop-filter:none;background:#172634d9!important;border-color:#b4c6d1!important;box-shadow:0 3px 0 #03070a,inset 0 0 0 2px #0b1118!important}
+#bF{background:#9e2c25d9!important;border-color:#ff8a7b!important}
+#jb,#jk{border-radius:2px!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media (pointer:coarse){#garage h1{top:8px;font-size:20px!important}}
 #compatError{display:none;position:fixed;inset:0;z-index:1000;background:#10161c;color:#fff;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;line-height:1.6}
 .infoOv{z-index:60;background:radial-gradient(ellipse at 50% 20%,#263849f2,#090d12f7);backdrop-filter:blur(8px)}
@@ -226,6 +263,48 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 #ldPct{font-size:13px;color:#9ab;letter-spacing:2px}
 #ldLog{font-size:12px;color:#8fa3b3;min-height:104px;width:min(560px,92vw);text-align:left;line-height:1.5}
 #ldLog .ok{color:#7df06a}#ldLog .warn{color:#ffb020}
+/* Final garage overrides after all device-specific rules */
+#modeSw{display:none!important}
+#garageActions{position:absolute;inset:0;pointer-events:none}
+#garageActions .actionBtns{top:82px;left:50%;transform:translateX(-50%);pointer-events:auto;gap:8px}
+#garageActions .help{display:none}
+#garageActions #go{position:relative;left:auto;top:auto;transform:none;min-height:48px;padding:10px clamp(24px,4vw,48px)!important}
+#modeBtn{min-height:48px;padding:10px 18px!important;background:linear-gradient(180deg,#263a4b,#101923)!important;color:#eff6fb!important;border-color:#8194a2!important;box-shadow:0 3px 0 #020609!important;text-shadow:none!important;font-size:13px!important;letter-spacing:.08em!important}
+#modeBtn span{color:#ffca4b;margin-left:10px}
+#onlineCount{position:absolute;top:140px;left:50%;transform:translateX(-50%);z-index:16;padding:7px 12px;border:1px solid #425769;background:#08111bcc;color:#b9c9d4;font:800 10px/1 system-ui;letter-spacing:.12em;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+#onlineCount:before{content:'●';color:#6edb8e;margin-right:8px}
+#modeMenu{display:none;position:absolute;z-index:30;top:140px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));padding:14px;background:linear-gradient(145deg,#172635f7,#080e15f7);border:1px solid #708394;box-shadow:0 18px 50px #000d,inset 0 0 0 1px #ffffff12;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px))}
+#modeMenu.open{display:block}.modeMenuHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#eaf1f5;font-size:13px;letter-spacing:.14em}
+.modeMenuHead button{padding:3px 9px!important;min-height:30px;background:#1a2934!important;color:#eaf1f5!important;border-color:#647789!important;box-shadow:none!important}
+.modeSizes,.modeKinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modeSizes button,.modeKinds button{min-height:60px;padding:7px!important;background:#111b24!important;color:#e4edf3!important;border:1px solid #455968!important;box-shadow:inset 0 1px #fff1!important;font-size:19px!important;letter-spacing:.04em!important}
+.modeSizes button small,.modeKinds button small{display:block;margin-top:3px;color:#99aab7;font-size:9px;letter-spacing:.12em}
+.modeSizes button.selected,.modeKinds button.selected{border-color:#ffbf3b!important;color:#ffd36c!important;background:linear-gradient(145deg,#3b2b14,#111a21)!important;box-shadow:inset 0 0 0 1px #ffbf3b66,0 0 12px #ffb02022!important}
+.modeKinds{grid-template-columns:1fr 1fr;margin-top:8px}
+#cards{position:absolute;left:54px;right:0;bottom:0;align-self:stretch;width:auto;margin:0;padding:10px 14px 14px!important;gap:10px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;background:linear-gradient(180deg,#0c151dc9,#070b10f5);border-top:1px solid #53677a;scrollbar-color:#506577 #101820}
+#cards .card{flex:0 0 clamp(146px,16vw,190px);width:auto;min-height:130px;padding:10px}
+#sideBar{top:64px;bottom:0;width:54px;background:#080e14dd;border-color:#344453}
+#sideBar b{border-radius:1px;color:#dbe5ed}#sideBar #sbC{color:#ffca4b}
+#sideBar #controlsBtn{width:42px;height:42px;padding:0!important;display:flex;align-items:center;justify-content:center;clip-path:none!important;background:transparent!important;color:#ffca4b!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font-size:19px!important}
+#sideBar #controlsBtn:hover{background:#ffb02022!important;transform:none!important}
+#settingsPanel .setRow:has(#mapS) select{display:none}.randomMapLabel{padding:3px 8px;border:1px solid #53677a;color:#ffca4b;font-size:10px;font-weight:900;letter-spacing:.12em}
+canvas#xh{cursor:grab}
+#garage{pointer-events:none}#garage>*{pointer-events:auto}#garageActions{pointer-events:none}#garageActions .actionBtns{pointer-events:auto}
+@media(pointer:coarse){
+ #garage{padding:0}#garage h1{top:max(10px,env(safe-area-inset-top));left:50%;font-size:clamp(20px,5vw,26px)!important;letter-spacing:.14em}
+ #profile{left:max(5px,env(safe-area-inset-left));top:max(4px,env(safe-area-inset-top));height:40px}
+ #settingsBtn{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+ #garageActions .actionBtns{top:calc(max(62px,env(safe-area-inset-top) + 52px));gap:7px}
+ #garageActions #go{min-height:44px;padding:8px clamp(14px,4vw,26px)!important;font-size:clamp(15px,4vw,20px)!important}
+ #modeBtn{min-height:44px;padding:8px 11px!important;font-size:11px!important}
+ #onlineCount{top:calc(max(116px,env(safe-area-inset-top) + 106px));font-size:9px}
+ #modeMenu{top:calc(max(148px,env(safe-area-inset-top) + 138px));padding:10px}
+ #cards{left:0;bottom:env(safe-area-inset-bottom);padding:8px 10px 10px!important;gap:8px;max-height:34dvh}
+ #cards .card{flex:0 0 clamp(138px,39vw,168px);min-height:112px;padding:7px}
+ #sideBar{display:flex;top:auto;bottom:calc(38dvh + env(safe-area-inset-bottom));left:8px;right:auto;width:auto;height:44px;flex-direction:row;padding:1px 5px;gap:2px;border:1px solid #344453;background:#080e14dd}
+ #sideBar b,#sideBar #controlsBtn{width:38px;height:38px;font-size:17px}
+}
+@media(max-width:500px){.modeMenuHead{font-size:11px}.modeSizes{gap:5px}.modeSizes button,.modeKinds button{min-height:54px;font-size:16px!important}}
 </style></head><body>
 <div id="loadOv" role="status" aria-live="polite"><h1>PANZERGEFECHT</h1>
 <svg class="ldTank" viewBox="0 0 200 90" aria-hidden="true"><rect x="32" y="40" width="136" height="22" rx="5" fill="#5f7a3a"/><rect x="68" y="24" width="64" height="18" rx="5" fill="#6d8a43"/><rect x="128" y="29" width="62" height="6" rx="3" fill="#3d4a2a"/><rect x="20" y="58" width="160" height="26" rx="13" fill="#20262c" stroke="#59646f" stroke-width="2"/><line class="trk" x1="34" y1="87" x2="166" y2="87" stroke="#ffb020" stroke-width="3" stroke-dasharray="8 8"/><g class="wh"><circle cx="44" cy="71" r="9" fill="#3a444d"/><path d="M44 62v18M35 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="80" cy="71" r="9" fill="#3a444d"/><path d="M80 62v18M71 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="120" cy="71" r="9" fill="#3a444d"/><path d="M120 62v18M111 71h18" stroke="#8fa3b3" stroke-width="2"/></g><g class="wh"><circle cx="156" cy="71" r="9" fill="#3a444d"/><path d="M156 62v18M147 71h18" stroke="#8fa3b3" stroke-width="2"/></g></svg>
@@ -240,13 +319,23 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
 </div>
 <div id="garage"><h1>HANGAR</h1>
  <div id="profile"><div class="av" id="pav">?</div><div><div id="pnm">—</div><small id="pdv"></small></div></div>
- <div id="sideBar"><b id="sbS" title="Einstellungen">⚙</b><b id="sbN" title="Name ändern">✎</b><b id="sbF" title="Vollbild">⛶</b></div>
- <div id="modeSw"><span id="mOff" class="on">Offline</span><span id="mOn">Online</span></div>
+ <div id="sideBar"><b id="sbS" title="Einstellungen">⚙</b><button id="controlsBtn" type="button" title="Steuerung" aria-label="Steuerung" aria-haspopup="dialog">⌨</button><b id="sbN" title="Name ändern">✎</b><b id="sbF" title="Vollbild">⛶</b></div>
+ <div id="modeSw" aria-hidden="true"><span id="mOff" class="on">Offline</span><span id="mOn">Online</span></div>
+ <div id="onlineCount" aria-live="polite">ONLINE IN SPIELERSUCHE · —</div>
+ <div id="modeMenu" role="dialog" aria-label="Gefechtmodus">
+  <div class="modeMenuHead"><b>GEFECHT-MODUS</b><button id="modeClose" type="button" aria-label="Schließen">×</button></div>
+  <div class="modeSizes" role="group" aria-label="Teamgröße">
+   <button type="button" data-size="0">5 <small>VS</small> 5</button>
+   <button type="button" data-size="1">10 <small>VS</small> 10</button>
+   <button type="button" data-size="2">20 <small>VS</small> 20</button>
+  </div>
+  <div class="modeKinds" role="group" aria-label="Verbindung"><button id="modeOffline" type="button">OFFLINE <small>MIT BOTS</small></button><button id="modeOnline" type="button">ONLINE <small>SPIELERSUCHE</small></button></div>
+ </div>
  <div id="settingsBtn"><span class="ico">⚙</span><span>Einstellungen</span></div>
  <div id="settingsPanel">
   <button id="settingsClose">×</button>
   <h2>EINSTELLUNGEN</h2>
-  <div class="setRow"><label for="mapS">Karte</label><select id="mapS"></select></div>
+  <div class="setRow mapRow"><label for="mapS">Karte</label><span class="randomMapLabel">ZUFALL</span><select id="mapS"></select></div>
   <div class="setRow"><label for="szS">Modus</label><select id="szS"><option value="0">5 vs 5</option><option value="1">10 vs 10</option><option value="2">20 vs 20</option></select></div>
   <div class="setRow"><label for="armT">Panzerungsanzeige</label><input type="checkbox" id="armT"><i class="swt"></i></div>
   <div class="setRow"><label for="recT">Kanonen-Rückstoß</label><input type="checkbox" id="recT"><i class="swt"></i></div>
@@ -257,7 +346,7 @@ html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;
   <div class="setRow" id="senRow"><label for="senS">Touch-Empfindlichkeit</label><input type="range" id="senS" min="3" max="12" value="6"></div>
  </div>
  <div id="cards"></div>
- <div id="garageActions"><div class="actionBtns"><button id="go">GEFECHT STARTEN</button><button id="controlsBtn" type="button" aria-haspopup="dialog">STEUERUNG</button></div><p class="help">W/S fahren · A/D Wanne drehen · Maus Turm &amp; Kanone · Linksklick schießen · Shift/Rechtsklick Scharfschützenmodus · 1 AP / 2 HE (Jagdpanzer: HESH) · R Nachladen · 4 Reparatur<br>Artillerie: Shift = Satellitenbild, Maus bewegen = Zielkreuz, Linksklick = Schuss</p></div></div>
+ <div id="garageActions"><div class="actionBtns"><button id="go">GEFECHT STARTEN</button><button id="modeBtn" type="button" aria-haspopup="dialog" aria-expanded="false">5 VS 5 · OFFLINE <span aria-hidden="true">▾</span></button></div><p class="help">W/S fahren · A/D Wanne drehen · Maus Turm &amp; Kanone · Linksklick schießen · Shift/Rechtsklick Scharfschützenmodus · 1 AP / 2 HE (Jagdpanzer: HESH) · R Nachladen · 4 Reparatur<br>Artillerie: Shift = Satellitenbild, Maus bewegen = Zielkreuz, Linksklick = Schuss</p></div></div>
 <div id="end"><h2 id="et"></h2><div id="es"></div><button onclick="location.reload()">Neues Gefecht</button></div>
 <div id="msg">Klicken, um fortzusetzen</div>
 <div id="userOv" class="ov" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><h2 id="nameTitle">SPIELERNAME</h2><input id="unm" maxlength="16" placeholder="Dein Name" autocomplete="nickname" aria-describedby="nameError"><div id="nameError" aria-live="polite"></div><button id="uok">LOS</button></div>
@@ -330,6 +419,7 @@ const WS=3,WL=155*WS,CM=isT?.6:1;
 const H=(x,z)=>Hf(x/WS,z/WS)*1.4,H0=Hf;
 let tanks=[],P=null,projs=[],stats={dmg:0,kills:0,ram:0},blocked=0,shake=0,vig=0,bloom=.01;
 let state='garage',sel='medium',pv=null,locked=0,noLock=0,sn=0,am=0,md=0,cYaw=0,cPit=.1,cap=0,endT=0,win=0,ga=0,mt=420;
+let garageDrag=null,garageManual=false,garagePitch=5,garageRadius=14;
 let NET={active:false},fireSeq=0,repairSeq=0,reloadSeq=0;
 const keys={},joy={x:0,y:0},hits=[],parts=[],nums=[];
 let jid=null,jo=[0,0],aid=null,ap=[0,0];
@@ -378,6 +468,21 @@ const sun=new THREE.DirectionalLight(0xfff2d0,.9);sun.position.set(70,110,40);su
 sun.shadow.mapSize.set(isT?1024:2048,isT?1024:2048);sun.shadow.camera.left=-170;sun.shadow.camera.right=170;sun.shadow.camera.top=170;sun.shadow.camera.bottom=-170;sun.shadow.camera.far=400;S.add(sun);
 function rs(){rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();xh.width=innerWidth;xh.height=innerHeight}
 onresize=rs;rs();
+rd.domElement.style.cursor='grab';
+rd.domElement.addEventListener('pointerdown',e=>{
+ if(state!=='garage'||e.target!==rd.domElement)return;
+ garageDrag={id:e.pointerId,x:e.clientX,y:e.clientY};garageManual=true;
+ rd.domElement.style.cursor='grabbing';rd.domElement.setPointerCapture(e.pointerId);
+});
+rd.domElement.addEventListener('pointermove',e=>{
+ if(!garageDrag||garageDrag.id!==e.pointerId)return;
+ ga-=(e.clientX-garageDrag.x)*.009;
+ garagePitch=clamp(garagePitch+(e.clientY-garageDrag.y)*.035,2.4,10.5);
+ garageDrag.x=e.clientX;garageDrag.y=e.clientY;
+});
+const endGarageDrag=e=>{if(garageDrag&&garageDrag.id===e.pointerId){garageDrag=null;rd.domElement.style.cursor='grab'}};
+rd.domElement.addEventListener('pointerup',endGarageDrag);rd.domElement.addEventListener('pointercancel',endGarageDrag);
+rd.domElement.addEventListener('wheel',e=>{if(state!=='garage')return;e.preventDefault();garageRadius=clamp(garageRadius+Math.sign(e.deltaY)*.8,9,24)},{passive:false});
 function ctex(w,h,fn,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=4;return t}
 const grass=ctex(256,256,(x,w,h)=>{x.fillStyle='#4f7a36';x.fillRect(0,0,w,h);for(let i=0;i<2500;i++){x.fillStyle=`hsl(${70+R()*50},${35+R()*20}%,${22+R()*18}%)`;x.fillRect(R()*w,R()*h,2+R()*3,2+R()*3)}},45,45);
 const brick=ctex(128,128,(x,w,h)=>{x.fillStyle='#8a8478';x.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=0;c<4;c++){x.fillStyle=`hsl(15,${35+R()*15}%,${32+R()*14}%)`;x.fillRect(c*32+(r%2)*16+1,r*16+1,30,14)}},2,1);
@@ -568,6 +673,41 @@ function buildTank(team,type){
  case 'mg':{const b2=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,3.2,8),dk);b2.rotation.x=PI/2;b2.position.set(.3,0,-1.6);gg.add(b2);br.position.x=-.3}for(const sx of[-1,1]){bx(.35,.45,1.1,ac,sx*1.15,.55,.3,tg);cyl(.1,.5,dk,sx*1.15,.9,.3,tg)}bx(1.2,.5,.5,dk,0,.3,-.9,tg);break;
  case 'auto':cyl(.62,2.0,dk,0,.45,1.75,tg,'x');cyl(.66,.18,ac,.7,.45,1.75,tg,'x');cyl(.66,.18,ac,-.7,.45,1.75,tg,'x');wd(3,.3,1.8,mat,0,1.25,-2.5,g,-.4);for(const sx of[-1,1])bx(.1,.5,.9,ac,sx*1.1,.95,-.4,tg);mb(.16);break;
  }
+ // Kleine Wartungsdetails geben jedem Fahrgestell mehr Gewicht und Maßstab.
+ const steel=new MM(Object.assign({color:0x555b5e},isT?{}:{roughness:.48,metalness:.62}));
+ const darkSteel=new MM(Object.assign({color:0x252a2d},isT?{}:{roughness:.7,metalness:.4}));
+ // Laufrollen mit Naben, Schrauben und segmentierter Kette.
+ for(const sx of[-1,1]){
+  for(let i=0;i<5;i++){
+   const z=-2+i;
+   cyl(.29,.035,steel,sx*2.17,.5,z,g,'x');
+   for(let j=0;j<6;j++){const a=j*PI/3;cyl(.035,.045,darkSteel,sx*2.2,.5+Math.cos(a)*.22,z+Math.sin(a)*.22,g,'x')}
+  }
+  // Schmale Schutzbleche und rechteckige Kettenglieder an beiden Seiten.
+  bx(.12,.12,5.75,dk,sx*2.05,1.08,0,g);
+  for(let i=0;i<18;i++){
+   const z=-2.72+i*.32;
+   bx(.035,.78,.045,steel,sx*2.02,.57,z,g);
+  }
+  // Doppelte Auspuffrohre am Heck.
+  cyl(.11,.46,darkSteel,sx*.82,1.04,2.62,g,'x');
+  cyl(.07,.08,steel,sx*.82,1.04,2.86,g,'x');
+ }
+ // Kommandantenluke, Periskope und Antenne auf dem Turm.
+ cyl(.42,.12,dk,.62,.91,.35,tg);
+ cyl(.29,.08,steel,.62,.99,.35,tg);
+ bx(.12,.14,.42,dk,.62,1.08,.35,tg);
+ for(const [x,z] of [[-.72,-.15],[-.48,-.15],[.82,-.28]]){
+  bx(.2,.08,.28,steel,x,.91,z,tg);
+  bx(.08,.025,.13,ac,x,.96,z,tg);
+ }
+ cyl(.025,1.55,dk,-.92,1.63,.65,tg);
+ cyl(.055,.08,ac,-.92,2.42,.65,tg);
+ // Verschraubte Panzerplatten am Bug und Heck.
+ for(const sx of[-1,1])for(const z of[-2.35,2.35])cyl(.055,.045,steel,sx*1.42,1.08,z,g,'x');
+ // Schwere Stahlhülse am Laufende mit dunkler Mündung.
+ cyl(bw*1.35,.2,steel,0,.5,-(3.6+(type=='td'||type=='spg'?1.2:0)),gg,'z');
+ cyl(bw*.58,.205,darkSteel,0,.5,-(3.6+(type=='td'||type=='spg'?1.2:0))-.01,gg,'z');
  const rimC=team?0xff2a2a:0x2aff3a,rimBox=new THREE.BoxGeometry(4.8,3.2,7);
  const rim=new THREE.Group();rim.position.y=1.5;rim.visible=false;
  rim.add(new THREE.Mesh(rimBox,new THREE.MeshBasicMaterial({color:rimC,transparent:true,opacity:.28,depthTest:false,depthWrite:false})));
@@ -1734,7 +1874,7 @@ const tourSteps=isT?[
  {title:'Fahren und zielen',text:'Bewege den linken Daumen über die linke Bildschirmhälfte, um zu fahren und zu lenken. Ziehe rechts über den Bildschirm, um Turm und Kanone auszurichten. Halte FEUER gedrückt, um zu schießen.',tip:'ZOOM schaltet die Zielansicht um. Bei der Artillerie wechselt es in den Satellitenmodus.'},
  {title:'Munition und Reparatur',text:'Mit AP/HE wechselst du die Munition. REPA repariert deinen Panzer. LADEN lädt bei Panzern mit Magazin manuell nach. Nutze die Minikarte und kämpfe um den markierten Basispunkt.',tip:'Du kannst das Tutorial später jederzeit über „Tutorial ansehen“ erneut öffnen.'}
 ]:[
- {title:'Willkommen im Hangar',text:'Wähle einen Panzer und stelle Karte sowie Gefechtsgröße in den Einstellungen ein. Mit „GEFECHT STARTEN“ beginnt ein Gefecht gegen Bots oder – im Online-Modus – gegen andere Spieler.',tip:'Der mittlere Panzer ist ein guter Einstieg.'},
+ {title:'Willkommen im Hangar',text:'Wähle unten einen Panzer und stelle Teamgröße sowie Online/Offline über „MODUS“ ein. Die Karte wird für jedes Gefecht zufällig gewählt.',tip:'Der mittlere Panzer ist ein guter Einstieg. Ziehe in der Hangar-Ansicht, um den Panzer von allen Seiten zu sehen.'},
  {title:'Fahren und zielen',text:'W/S fährt vor und zurück. A/D dreht die Wanne. Bewege die Maus, um Turm und Kanone auszurichten. Linksklick feuert. Shift oder Rechtsklick schaltet die Zielansicht um.',tip:'Bei der Artillerie öffnet Shift den Satelliten-Zielmodus.'},
  {title:'Munition und Reparatur',text:'Mit 1 wählst du AP, mit 2 HE. R lädt ein Magazin manuell nach, falls dein Panzer eines hat. Mit 4 reparierst du. Halte Tab gedrückt, um die Teamaufstellung zu sehen.',tip:'Achte auf Minikarte, Lebenspunkte und den umkämpften Basispunkt.'}
 ];
@@ -1801,8 +1941,38 @@ $('sbS').onclick=()=>$('settingsBtn').click();
 $('sbF').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
 setName(ME.name);
 let online=false;
-$('mOff').onclick=()=>{online=false;$('mOff').className='on';$('mOn').className=''};
-$('mOn').onclick=()=>{online=true;$('mOn').className='on';$('mOff').className=''};
+let onlineCountUnsub=null;
+function renderMode(){
+ const n=[5,10,20][+$('szS').value]||5;
+ $('modeBtn').innerHTML=n+' VS '+n+' · '+(online?'ONLINE':'OFFLINE')+' <span aria-hidden="true">▾</span>';
+ $('modeOffline').classList.toggle('selected',!online);$('modeOnline').classList.toggle('selected',online);
+ document.querySelectorAll('.modeSizes [data-size]').forEach(b=>b.classList.toggle('selected',b.dataset.size===$('szS').value));
+ $('modeBtn').setAttribute('aria-expanded',$('modeMenu').classList.contains('open')?'true':'false');
+}
+function closeModeMenu(){$('modeMenu').classList.remove('open');$('modeBtn').setAttribute('aria-expanded','false')}
+async function watchOnlineCount(){
+ if(onlineCountUnsub)return;
+ $('onlineCount').textContent='SPIELERSUCHE · VERBINDE …';
+ try{
+  const db=await netInit();
+  onlineCountUnsub=db.collection('lobby').onSnapshot(s=>{
+   const now=Date.now(),n=s.docs.map(d=>d.data()).filter(p=>p&&p.id&&Number.isFinite(+p.t)&&now-(+p.t)<9000).length;
+   $('onlineCount').textContent='ONLINE IN SPIELERSUCHE · '+n;
+  },()=>{$('onlineCount').textContent='ONLINE IN SPIELERSUCHE · —'});
+ }catch(e){$('onlineCount').textContent='ONLINE IN SPIELERSUCHE · —'}
+}
+function setOnline(value){
+ online=!!value;$('mOff').className=online?'':'on';$('mOn').className=online?'on':'';
+ if(online)watchOnlineCount();renderMode();closeModeMenu();
+}
+$('mOff').onclick=()=>setOnline(false);$('mOn').onclick=()=>setOnline(true);
+$('modeBtn').onclick=()=>{$('modeMenu').classList.toggle('open');renderMode()};
+$('modeClose').onclick=closeModeMenu;
+document.querySelectorAll('.modeSizes [data-size]').forEach(b=>b.onclick=()=>{$('szS').value=b.dataset.size;renderMode()});
+$('modeOffline').onclick=()=>setOnline(false);$('modeOnline').onclick=()=>setOnline(true);
+addEventListener('pointerdown',e=>{if($('modeMenu').classList.contains('open')&&!$('modeMenu').contains(e.target)&&!$('modeBtn').contains(e.target))closeModeMenu()});
+renderMode();
+watchOnlineCount();
 function goFS(){if(isT){const de=document.documentElement;try{de.requestFullscreen&&de.requestFullscreen().catch(()=>{});screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}}
 
 /* Aufstellung (gleich auf allen Geräten dank Seed) */
@@ -1899,7 +2069,7 @@ function tick(){
  const m=MM.meta,gt=m?MM.gens[m.gen]:null,valid=!!(m&&gt!=null&&now-gt<20000&&!MM.done[m.gen]),lead=live.length&&live[0].id==ME.id;
  const info=p=>({id:p.id,name:String(p.name||'Spieler').slice(0,16),dev:p.dev||'',type:p.type});
  /* 1) Spielleitung eröffnet ein Gefecht und schreibt die komplette Spielerliste in den Status (nicht nur IDs) */
- if(live.length>=2&&!valid&&lead&&now-MM.lw>3000){MM.lw=now;MM.db.doc('lobbyMeta/cur').set({gen:now,seed:(Math.random()*1e9)|0,mode:live[0].mode|0,map:live[0].map|0,ids:live.map(p=>p.id),players:live.map(info)}).catch(e=>mmFail(e,'Match konnte nicht vorbereitet werden'))}
+ if(live.length>=2&&!valid&&lead&&now-MM.lw>3000){MM.lw=now;MM.db.doc('lobbyMeta/cur').set({gen:now,seed:(Math.random()*1e9)|0,mode:live[0].mode|0,map:(Math.random()*MAPS.length)|0,ids:live.map(p=>p.id),players:live.map(info)}).catch(e=>mmFail(e,'Match konnte nicht vorbereitet werden'))}
  /* 2) nach kurzer Wartezeit wird die Liste endgültig festgelegt */
  if(valid&&lead&&!m.fin&&now-gt>6000&&!MM.fz[m.gen]){MM.fz[m.gen]=1;MM.db.doc('lobbyMeta/cur').update({ids:live.map(p=>p.id),players:live.map(info),fin:1}).catch(e=>mmFail(e,'Spieler-Liste konnte nicht bestätigt werden'))}
  const finAt=m&&m.fin?MM.fins[m.gen]:null;
@@ -1957,6 +2127,7 @@ $('go').onclick=async()=>{
  if(!ME.name){askName();return}
  if(!AC){initAudio();loadSfx()}if(AC&&AC.state==='suspended')AC.resume();goFS();
  if(online){await mmStart();return}
+ mapId=(Math.random()*MAPS.length)|0;$('mapS').value=String(mapId);buildWorld(MAPS[mapId]);mmBuild();
  if(!isT)rd.domElement.requestPointerLock();
  startBattle(mkRoster([{id:ME.id,name:ME.name,dev:DEV,type:sel}],[5,10,20][$('szS').value|0],(Math.random()*1e9)|0));
 };
@@ -1967,7 +2138,7 @@ function loop(n){
  const dt=Math.min(.05,(n-last)/1000||0);last=n;
  fpsN++;fpsT+=Math.min(.5,(n-(window._fl||n))/1000);window._fl=n;
  if(fpsT>=.5){fpsV=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;const el=$('fps');if(el)el.textContent=fpsV+' FPS'+(curPR<basePR()-.01?' · '+Math.round(curPR*100)+'%':'');if(state!='garage')adaptQ(fpsV)}
- if(state=='garage'){ga+=dt*.5;cam.position.set(Math.sin(ga)*14,H(0,100)+5,100+Math.cos(ga)*14);cam.lookAt(0,H(0,100)+1,100)}
+ if(state=='garage'){if(!garageManual)ga+=dt*.5;cam.position.set(Math.sin(ga)*garageRadius,H(0,100)+garagePitch,100+Math.cos(ga)*garageRadius);cam.lookAt(0,H(0,100)+1,100)}
  else if(state=='play'&&(locked||noLock||NET.active))step(dt);
  if(P&&state=='play'){sun.position.set(P.pos.x+70,110,P.pos.z+40);sun.target.position.copy(P.pos);sun.target.updateMatrixWorld()}
  rd.render(S,cam);
